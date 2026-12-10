@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --brand-white: #ffffff;
+  --brand-orange: #f6851f;
+  --brand-orange-start: #f27929;
+  --brand-orange-end: #d43f27;
+  --brand-charcoal: #414143;
+  --brand-body: #515254;
+  --brand-dark: #231f20;
+  --brand-label: #333132;
+  --brand-navy: #253e4c;
+  --brand-red: #e53d33;
+  --brand-tile-light: #f4f5f5;
+  --brand-divider: #cecfd1;
+  --nav-height: 52px;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    color: #414143;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #414143;
+    font-family: var(--font-futura-medium), sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Font utility helpers matching exact PDF font mapping */
+.font-futura-medium {
+  font-family: var(--font-futura-medium), sans-serif;
+}
+.font-futura-regular {
+  font-family: var(--font-futura-regular), sans-serif;
+}
+.font-futura-bold {
+  font-family: var(--font-futura-bold), sans-serif;
+}
+.font-futura-book {
+  font-family: var(--font-futura-book), sans-serif;
+}
+.font-aok {
+  font-family: var(--font-aok), sans-serif;
+}
+.font-gotham {
+  font-family: var(--font-gotham), sans-serif;
+}
+.font-montserrat {
+  font-family: var(--font-montserrat), sans-serif;
+}
+.font-client-arial {
+  font-family: var(--font-client-arial), sans-serif;
+}
+
+/*
+ * Desktop proportional 1920x1080 artboard scaling using CSS Container Queries (`cqw`).
+ * At 1920px stage width, 1u = 1px. At 1440px, 1u = 0.75px. At 1366px, 1u = 0.711458px.
+ * Container-query width avoids Windows scrollbar 100vw overflow bugs completely.
+ */
+.brand-stage {
+  width: 100%;
+  max-width: 1920px;
+  margin-left: auto;
+  margin-right: auto;
+  container-type: inline-size;
+  --u: 0.0520833333cqw;
+}
+
+/* Exact PDF section canvas for desktop (>= 1024px) */
+.pdf-canvas-section {
+  position: relative;
+  width: 100%;
+  height: calc(1080 * var(--u));
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+/* Smooth image mask clip helper */
+.img-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+/* Exact asymmetric top-right rounded corner shapes from Page 5 & Page 6 */
+.corner-tr-hero {
+  border-top-right-radius: calc(63.49 * var(--u));
+}
+.corner-tr-amenity {
+  border-top-right-radius: calc(30.71 * var(--u));
+}
+.corner-tr-feature {
+  border-top-right-radius: calc(25.87 * var(--u));
+}
+
+/* Mobile / Tablet rounded corners */
+@media (max-width: 1023px) {
+  .corner-tr-hero-mobile {
+    border-top-right-radius: 32px;
+  }
+  .corner-tr-amenity-mobile {
+    border-top-right-radius: 20px;
+  }
+  .corner-tr-feature-mobile {
+    border-top-right-radius: 18px;
+  }
+}
+
+/* Gradient bar for "2027's BIGGEST PRE-MARKET OPPORTUNITY" */
+.gnm-gradient-bar {
+  background: linear-gradient(90deg, #f27929 0%, #d43f27 100%);
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
