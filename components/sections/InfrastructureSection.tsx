@@ -5,7 +5,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { CropImage } from "@/components/ui/CropImage";
-import { attachSectionParallax } from "@/components/animations/motionHelpers";
+import {
+  attachSectionParallax,
+  createSectionIdleController,
+  createSheenTween,
+} from "@/components/animations/motionHelpers";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -153,12 +157,62 @@ export function InfrastructureSection() {
     () => {
       const mm = gsap.matchMedia();
 
-      // DESKTOP: Triggered Two-Act khargharhills-Inspired Choreography + Continuous Scroll Parallax
+      // DESKTOP: Triggered Two-Act Choreography + Continuous Scroll Parallax + Resting Ambient Loops & Hover
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
           const desktopCanvas =
             sectionRef.current?.querySelector<HTMLElement>(".pdf-canvas-section") || null;
+
+          // Resting-state controller (activated after lower act completes, auto-paused offscreen)
+          const idleCtrl = createSectionIdleController(sectionRef.current, () => {
+            const loops: gsap.core.Animation[] = [];
+
+            // 1. Slow internal Ken Burns movement strictly inside existing image frames
+            const ambientLayers = gsap.utils.toArray<HTMLElement>(
+              desktopCanvas?.querySelectorAll(".crop-ambient-layer") || []
+            );
+            ambientLayers.forEach((layer, idx) => {
+              loops.push(
+                gsap.to(layer, {
+                  scale: 1.045,
+                  xPercent: idx % 2 === 0 ? 1.4 : -1.4,
+                  yPercent: idx < 3 ? -1.0 : 1.0,
+                  duration: 11 + (idx % 3) * 1.8,
+                  ease: "sine.inOut",
+                  repeat: -1,
+                  yoyo: true,
+                  delay: idx * 0.45,
+                })
+              );
+            });
+
+            // 2. Gentle sequential resting float across the 4 bottom dimension icons
+            loops.push(
+              gsap.to(".infra-dim-icon", {
+                y: -3.5,
+                scale: 1.05,
+                duration: 1.1,
+                ease: "sine.inOut",
+                stagger: {
+                  each: 0.65,
+                  repeat: -1,
+                  yoyo: true,
+                },
+              })
+            );
+
+            // 3. Soft periodic light sheen across the bottom orange statement banner
+            loops.push(
+              createSheenTween(".infra-banner-sheen", {
+                duration: 1.8,
+                repeatDelay: 5.5,
+                delay: 0.9,
+              })
+            );
+
+            return loops;
+          });
 
           // Act 1 (Upper Row): Triggered on entry with directional curtains + overlapping zoom-settle
           const upperTl = gsap.timeline({
@@ -226,9 +280,10 @@ export function InfrastructureSection() {
             defaults: { ease: "power3.out" },
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 48%",
+              start: "top 60%",
               toggleActions: "play none none reverse",
             },
+            onComplete: () => idleCtrl.activate(),
           });
 
           lowerTl.fromTo(
@@ -308,6 +363,63 @@ export function InfrastructureSection() {
 
           // Continuous full-viewport parallax depth across all 7 cards
           attachSectionParallax(desktopCanvas, sectionRef.current);
+
+          // Pointer hover coordination between images and sibling captions
+          const cleanups: (() => void)[] = [];
+          if (window.matchMedia("(hover: hover)").matches && desktopCanvas) {
+            UPPER_BLOCKS.forEach((_, idx) => {
+              const imgBox = desktopCanvas.querySelector<HTMLElement>(`.infra-upper-img-${idx}`);
+              const txtBox = desktopCanvas.querySelector<HTMLElement>(`.infra-upper-text-${idx}`);
+              const hoverInner = imgBox?.querySelector<HTMLElement>(".crop-hover-layer");
+              const titleEl = txtBox?.querySelector<HTMLElement>("h3");
+              const onEnter = () => {
+                if (hoverInner) gsap.to(hoverInner, { scale: 1.055, duration: 0.55, ease: "power3.out", overwrite: "auto" });
+                if (titleEl) gsap.to(titleEl, { color: "#f6851f", duration: 0.3, ease: "power2.out", overwrite: "auto" });
+              };
+              const onLeave = () => {
+                if (hoverInner) gsap.to(hoverInner, { scale: 1, duration: 0.55, ease: "power3.out", overwrite: "auto" });
+                if (titleEl) gsap.to(titleEl, { color: "#414143", duration: 0.3, ease: "power2.out", overwrite: "auto" });
+              };
+              [imgBox, txtBox].forEach((el) => {
+                el?.addEventListener("pointerenter", onEnter);
+                el?.addEventListener("pointerleave", onLeave);
+                cleanups.push(() => {
+                  el?.removeEventListener("pointerenter", onEnter);
+                  el?.removeEventListener("pointerleave", onLeave);
+                });
+              });
+            });
+
+            LOWER_CARDS.forEach((_, idx) => {
+              const imgBox = desktopCanvas.querySelector<HTMLElement>(`.infra-lower-card-${idx}`);
+              const capBox = desktopCanvas.querySelector<HTMLElement>(`.infra-lower-caption-${idx}`);
+              const hoverInner = imgBox?.querySelector<HTMLElement>(".crop-hover-layer");
+              const capBar = capBox?.querySelector<HTMLElement>(`.infra-lower-bar-${idx}`);
+              const onEnter = () => {
+                if (hoverInner) gsap.to(hoverInner, { scale: 1.055, duration: 0.55, ease: "power3.out", overwrite: "auto" });
+                if (capBox) gsap.to(capBox, { y: -2, duration: 0.3, ease: "power2.out", overwrite: "auto" });
+                if (capBar) gsap.to(capBar, { scaleX: 1, duration: 0.4, ease: "power3.out", overwrite: "auto" });
+              };
+              const onLeave = () => {
+                if (hoverInner) gsap.to(hoverInner, { scale: 1, duration: 0.55, ease: "power3.out", overwrite: "auto" });
+                if (capBox) gsap.to(capBox, { y: 0, duration: 0.3, ease: "power2.out", overwrite: "auto" });
+                if (capBar) gsap.to(capBar, { scaleX: 0, duration: 0.35, ease: "power3.out", overwrite: "auto" });
+              };
+              [imgBox, capBox].forEach((el) => {
+                el?.addEventListener("pointerenter", onEnter);
+                el?.addEventListener("pointerleave", onLeave);
+                cleanups.push(() => {
+                  el?.removeEventListener("pointerenter", onEnter);
+                  el?.removeEventListener("pointerleave", onLeave);
+                });
+              });
+            });
+          }
+
+          return () => {
+            idleCtrl.destroy();
+            cleanups.forEach((fn) => fn());
+          };
         }
       );
 
@@ -396,8 +508,7 @@ export function InfrastructureSection() {
                 alt={blk.alt}
                 box={blk.box}
                 imgRect={blk.imgRect}
-                className="w-full h-full"
-                imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="w-full h-full cursor-default"
               />
             </div>
 
@@ -498,13 +609,12 @@ export function InfrastructureSection() {
                 alt={card.alt}
                 box={card.box}
                 imgRect={card.imgRect}
-                className="w-full h-full"
-                imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="w-full h-full cursor-default"
               />
             </div>
 
             <div
-              className={`infra-lower-caption-${idx} absolute font-futura-medium uppercase text-[#f6851f]`}
+              className={`infra-lower-caption-${idx} absolute font-futura-medium uppercase text-[#f6851f] cursor-default`}
               style={{
                 left: `calc(${card.box.x} * var(--u))`,
                 top: "calc(771 * var(--u))",
@@ -517,6 +627,15 @@ export function InfrastructureSection() {
               {card.captionLines.map((line) => (
                 <div key={line}>{line}</div>
               ))}
+              <span
+                aria-hidden="true"
+                className={`infra-lower-bar-${idx} block bg-[#f6851f] origin-left scale-x-0`}
+                style={{
+                  width: "calc(56 * var(--u))",
+                  height: "calc(2 * var(--u))",
+                  marginTop: "calc(5 * var(--u))",
+                }}
+              />
             </div>
           </React.Fragment>
         ))}
@@ -535,9 +654,9 @@ export function InfrastructureSection() {
 
         {/* Bottom 4 Connectivity Icons & Labels */}
         {DIMENSIONS.map((dim) => (
-          <div key={dim.label} className="infra-dimension">
+          <div key={dim.label} className="infra-dimension hover-group">
             <div
-              className="absolute"
+              className="infra-dim-icon hover-lift-icon absolute"
               style={{
                 left: `calc(${dim.x} * var(--u))`,
                 top: `calc(${dim.y} * var(--u))`,
@@ -591,6 +710,7 @@ export function InfrastructureSection() {
             height: "calc(32.04 * var(--u))",
           }}
         >
+          <span aria-hidden="true" className="sheen-beam infra-banner-sheen" />
           <p
             className="infra-banner-text font-futura-medium uppercase text-white tracking-[0.02em]"
             style={{ fontSize: "calc(21.19 * var(--u))", lineHeight: 1 }}

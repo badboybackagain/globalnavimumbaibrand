@@ -117,6 +117,70 @@
   background: linear-gradient(90deg, #f27929 0%, #d43f27 100%);
 }
 
+/* Skewed light sheen beam driven by GSAP (pauses offscreen) */
+.sheen-beam {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  will-change: transform;
+}
+
+/* Pointer-only resting hover micro-interactions (safe on touch & reduced motion) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .crop-hover-layer {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hover-card:hover .crop-hover-layer,
+  .img-frame.hover-card:hover .crop-hover-layer {
+    transform: scale(1.055);
+  }
+  .hover-lift-icon {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hover-group:hover .hover-lift-icon,
+  .hover-card:hover .hover-lift-icon {
+    transform: translateY(-4px) scale(1.08);
+  }
+  .hover-caption {
+    transition: color 0.3s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hover-card:hover .hover-caption {
+    color: #f6851f;
+  }
+  .hover-caption-bar {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hover-card:hover .hover-caption-bar {
+    transform: scaleX(1);
+  }
+  .hover-badge-pop {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease;
+  }
+  .hover-card:hover .hover-badge-pop {
+    transform: scale(1.08);
+    filter: brightness(1.06);
+  }
+  .hover-pill-lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+  .hover-card:hover .hover-pill-lift {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+  }
+}
+
 /* Accessibility: respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,

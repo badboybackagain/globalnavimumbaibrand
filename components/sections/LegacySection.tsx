@@ -5,7 +5,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { CropImage } from "@/components/ui/CropImage";
-import { attachSectionParallax } from "@/components/animations/motionHelpers";
+import {
+  attachSectionParallax,
+  createSectionIdleController,
+  createSheenTween,
+} from "@/components/animations/motionHelpers";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -134,12 +138,49 @@ export function LegacySection() {
     () => {
       const mm = gsap.matchMedia();
 
-      // DESKTOP: Triggered Legacy Choreography + Stat Slide-In + Directional Building Triad + Parallax
+      // DESKTOP: Triggered Legacy Choreography + Stat Slide-In + Directional Triad + Resting Ambient & Hover
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
           const desktopCanvas =
             sectionRef.current?.querySelector<HTMLElement>(".pdf-canvas-section") || null;
+
+          // Resting-state controller (activated after entrance settles, auto-paused offscreen)
+          const idleCtrl = createSectionIdleController(sectionRef.current, () => {
+            const loops: gsap.core.Animation[] = [];
+
+            // 1. Subtle coordinated light sweeps across the 3 orange stat tiles
+            loops.push(
+              createSheenTween(".legacy-orange-sheen", {
+                duration: 1.5,
+                stagger: 0.45,
+                repeatDelay: 5.5,
+                delay: 0.7,
+              })
+            );
+
+            // 2. Slow architectural twilight movements strictly inside the 3 building frames
+            BUILDINGS.forEach((_, idx) => {
+              const bldLayer = desktopCanvas?.querySelector<HTMLElement>(
+                `.legacy-building-${idx} .crop-ambient-layer`
+              );
+              if (bldLayer) {
+                loops.push(
+                  gsap.to(bldLayer, {
+                    scale: 1.045,
+                    yPercent: idx === 1 ? -1.4 : 1.2,
+                    duration: 12 + idx * 1.3,
+                    ease: "sine.inOut",
+                    repeat: -1,
+                    yoyo: true,
+                    delay: idx * 0.55,
+                  })
+                );
+              }
+            });
+
+            return loops;
+          });
 
           const tl = gsap.timeline({
             defaults: { ease: "power3.out" },
@@ -148,6 +189,7 @@ export function LegacySection() {
               start: "top 75%",
               toggleActions: "play none none reverse",
             },
+            onComplete: () => idleCtrl.activate(),
           });
 
           // Line-by-line masked reveal on left heading
@@ -216,6 +258,8 @@ export function LegacySection() {
 
           // Continuous full-viewport parallax depth across the 3 buildings
           attachSectionParallax(desktopCanvas, sectionRef.current);
+
+          return () => idleCtrl.destroy();
         }
       );
 
@@ -354,7 +398,7 @@ export function LegacySection() {
         {STATS.map((stat) => (
           <div
             key={stat.id}
-            className={`legacy-stat-tile absolute overflow-hidden ${
+            className={`legacy-stat-tile hover-group absolute overflow-hidden cursor-default ${
               stat.orangeBg ? "bg-[#f6851f]" : "bg-[#f4f5f5]"
             }`}
             style={{
@@ -364,12 +408,16 @@ export function LegacySection() {
               height: "calc(153.94 * var(--u))",
             }}
           >
+            {stat.orangeBg && (
+              <span aria-hidden="true" className="sheen-beam legacy-orange-sheen" />
+            )}
+
             {/* Stat Icon positioned at exact PDF offset inside tile */}
             <img
               src={stat.icon}
               alt=""
               aria-hidden="true"
-              className="absolute pointer-events-none select-none"
+              className="hover-lift-icon absolute pointer-events-none select-none"
               style={{
                 left: `calc(${stat.iconRect.x - stat.x} * var(--u))`,
                 top: `calc(${stat.iconRect.y - stat.y} * var(--u))`,
@@ -416,7 +464,7 @@ export function LegacySection() {
         {BUILDINGS.map((bld, idx) => (
           <div
             key={bld.src}
-            className={`legacy-building-${idx} absolute group`}
+            className={`legacy-building-${idx} hover-card absolute group cursor-default`}
             style={{
               left: `calc(${bld.box.x} * var(--u))`,
               top: `calc(${bld.box.y} * var(--u))`,
@@ -431,7 +479,6 @@ export function LegacySection() {
               imgRect={bld.imgRect}
               cornerClass="corner-tr-feature"
               className="w-full h-full"
-              imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           </div>
         ))}

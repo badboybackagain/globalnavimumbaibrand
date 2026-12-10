@@ -4,6 +4,10 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import {
+  createSectionIdleController,
+  createSheenTween,
+} from "@/components/animations/motionHelpers";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,10 +23,26 @@ export function ClosingSection() {
     () => {
       const mm = gsap.matchMedia();
 
-      // DESKTOP: Triggered Cinematic Finale Curtain & Brand Reveal
+      // DESKTOP: Triggered Cinematic Finale Curtain & Brand Reveal + Gentle Living Globe & Ribbon Sheen
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
+          const idleCtrl = createSectionIdleController(sectionRef.current, () => [
+            gsap.to(".closing-globe-img", {
+              rotation: 3.2,
+              scale: 1.032,
+              duration: 7.2,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+            }),
+            createSheenTween(".closing-ribbon-sheen", {
+              duration: 1.65,
+              repeatDelay: 5.8,
+              delay: 0.7,
+            }),
+          ]);
+
           const tl = gsap.timeline({
             defaults: { ease: "power3.out" },
             scrollTrigger: {
@@ -30,6 +50,7 @@ export function ClosingSection() {
               start: "top 82%",
               toggleActions: "play none none reverse",
             },
+            onComplete: () => idleCtrl.activate(),
           });
 
           tl.fromTo(
@@ -89,6 +110,8 @@ export function ClosingSection() {
               { y: 0, opacity: 1, duration: 0.8 },
               1.0
             );
+
+          return () => idleCtrl.destroy();
         }
       );
 
@@ -96,12 +119,29 @@ export function ClosingSection() {
       mm.add(
         "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
         () => {
+          const idleCtrl = createSectionIdleController(sectionRef.current, () => [
+            gsap.to(".closing-globe-img", {
+              rotation: 3.2,
+              scale: 1.032,
+              duration: 7.2,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+            }),
+            createSheenTween(".closing-ribbon-sheen", {
+              duration: 1.65,
+              repeatDelay: 5.8,
+              delay: 0.7,
+            }),
+          ]);
+
           const mTl = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 82%",
               toggleActions: "play none none reverse",
             },
+            onComplete: () => idleCtrl.activate(),
           });
 
           mTl
@@ -135,6 +175,8 @@ export function ClosingSection() {
               },
               "-=0.4"
             );
+
+          return () => idleCtrl.destroy();
         }
       );
     },
@@ -249,7 +291,7 @@ export function ClosingSection() {
           }}
         />
 
-        {/* Center Global Navi Mumbai Logo */}
+        {/* Center Global Navi Mumbai Logo with Cleanly Isolated Animated Globe */}
         <div
           className="closing-wordmark absolute"
           style={{
@@ -260,11 +302,25 @@ export function ClosingSection() {
           }}
         >
           <img
-            src="/assets/logos/global-wordmark.webp"
+            src="/assets/logos/global-wordmark-text.webp"
             alt="Global Navi Mumbai"
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-contain"
+            className="w-full h-full object-contain select-none"
+          />
+          <img
+            src="/assets/logos/global-wordmark-globe.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="closing-globe-img absolute pointer-events-none select-none will-change-transform"
+            style={{
+              left: "32.1429%",
+              top: "0.9756%",
+              width: "22.1088%",
+              height: "63.4146%",
+            }}
           />
         </div>
 
@@ -278,6 +334,7 @@ export function ClosingSection() {
             height: "calc(74.4 * var(--u))",
           }}
         >
+          <span aria-hidden="true" className="sheen-beam closing-ribbon-sheen" />
           <span
             className="closing-banner-text"
             style={{
@@ -336,14 +393,31 @@ export function ClosingSection() {
           <div className="w-28 border-b border-dotted border-[#a7a9ac] mb-8" />
 
           {/* Global Navi Mumbai Wordmark & Banner */}
-          <img
-            src="/assets/logos/global-wordmark.webp"
-            alt="Global Navi Mumbai"
-            loading="lazy"
-            decoding="async"
-            className="closing-m-wordmark w-full max-w-[360px] h-auto mb-3"
-          />
-          <div className="closing-m-meta gnm-gradient-bar w-full max-w-[360px] py-2 px-4 text-white font-futura-regular uppercase text-sm sm:text-base tracking-[0.16em] leading-snug mb-8">
+          <div className="closing-m-wordmark relative w-full max-w-[360px] aspect-[1176/410] mb-3">
+            <img
+              src="/assets/logos/global-wordmark-text.webp"
+              alt="Global Navi Mumbai"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-contain select-none"
+            />
+            <img
+              src="/assets/logos/global-wordmark-globe.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="closing-globe-img absolute pointer-events-none select-none will-change-transform"
+              style={{
+                left: "32.1429%",
+                top: "0.9756%",
+                width: "22.1088%",
+                height: "63.4146%",
+              }}
+            />
+          </div>
+          <div className="closing-m-meta relative overflow-hidden gnm-gradient-bar w-full max-w-[360px] py-2 px-4 text-white font-futura-regular uppercase text-sm sm:text-base tracking-[0.16em] leading-snug mb-8">
+            <span aria-hidden="true" className="sheen-beam closing-ribbon-sheen" />
             <div>2027&apos;s BIGGEST</div>
             <div>PRE-MARKET OPPORTUNITY</div>
           </div>

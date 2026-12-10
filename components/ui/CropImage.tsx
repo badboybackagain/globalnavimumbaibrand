@@ -52,31 +52,35 @@ export function CropImage({
         } as React.CSSProperties
       }
     >
-      {/* Inner slide container enables directional entrances from outside frame bounds without overflowing layout */}
+      {/* Inner slide container + isolated parallax, ambient, and hover transform layers */}
       <div className="crop-slide-inner w-full h-full relative overflow-hidden will-change-transform">
         <div className="crop-parallax-layer w-full h-full relative will-change-transform">
-          {/* Desktop exact PDF crop positioning */}
-          <img
-            src={src}
-            alt={alt}
-            loading={priority ? "eager" : "lazy"}
-            decoding={priority ? "sync" : "async"}
-            className={`hidden lg:block absolute max-w-none select-none will-change-transform ${imgClassName}`}
-            style={{
-              left: `${relLeftPct.toFixed(4)}%`,
-              top: `${relTopPct.toFixed(4)}%`,
-              width: `${relWidthPct.toFixed(4)}%`,
-              height: `${relHeightPct.toFixed(4)}%`,
-            }}
-          />
-          {/* Mobile/Tablet clean cover crop */}
-          <img
-            src={src}
-            alt={alt}
-            loading={priority ? "eager" : "lazy"}
-            decoding={priority ? "sync" : "async"}
-            className={`lg:hidden w-full h-full object-cover select-none will-change-transform ${imgClassName}`}
-          />
+          <div className="crop-ambient-layer w-full h-full relative will-change-transform">
+            <div className="crop-hover-layer w-full h-full relative will-change-transform">
+              {/* Desktop exact PDF crop positioning */}
+              <img
+                src={src}
+                alt={alt}
+                loading={priority ? "eager" : "lazy"}
+                decoding={priority ? "sync" : "async"}
+                className={`hidden lg:block absolute max-w-none select-none will-change-transform ${imgClassName}`}
+                style={{
+                  left: `${relLeftPct.toFixed(4)}%`,
+                  top: `${relTopPct.toFixed(4)}%`,
+                  width: `${relWidthPct.toFixed(4)}%`,
+                  height: `${relHeightPct.toFixed(4)}%`,
+                }}
+              />
+              {/* Mobile/Tablet clean cover crop */}
+              <img
+                src={src}
+                alt={alt}
+                loading={priority ? "eager" : "lazy"}
+                decoding={priority ? "sync" : "async"}
+                className={`lg:hidden w-full h-full object-cover select-none will-change-transform ${imgClassName}`}
+              />
+            </div>
+          </div>
         </div>
       </div>
       {children}

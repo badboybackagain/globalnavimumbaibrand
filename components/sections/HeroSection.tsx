@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { createSheenTween } from "@/components/animations/motionHelpers";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -194,20 +195,22 @@ function HeroArtworkEffects({ isDesktop }: { isDesktop: boolean }) {
         </>
       )}
 
-      {/* Cleanly Separated Transparent Aeroplane & 3 Bird Sub-Flocks */}
-      {HERO_SPRITE_LAYERS.map((layer) => (
-        <img
-          key={layer.id}
-          src={layer.src}
-          alt={layer.alt}
-          aria-hidden="true"
-          loading="eager"
-          decoding="sync"
-          fetchPriority="high"
-          className={`${layer.className} absolute max-w-none select-none pointer-events-none will-change-transform`}
-          style={layer.style}
-        />
-      ))}
+      {/* Cleanly Separated Transparent Aeroplane & 3 Bird Sub-Flocks (wrapped for pointer parallax) */}
+      <div className="hero-sprites-parallax absolute inset-0 pointer-events-none will-change-transform">
+        {HERO_SPRITE_LAYERS.map((layer) => (
+          <img
+            key={layer.id}
+            src={layer.src}
+            alt={layer.alt}
+            aria-hidden="true"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            className={`${layer.className} absolute max-w-none select-none pointer-events-none will-change-transform`}
+            style={layer.style}
+          />
+        ))}
+      </div>
     </>
   );
 }
@@ -285,7 +288,7 @@ export function HeroSection() {
             })
           );
 
-          // 4. Waterfront Shimmer & Transit Headlight Pulses (desktop only)
+          // 4. Waterfront Shimmer, Transit Glints & Ribbon Light Sheen (desktop)
           if (window.innerWidth >= 1024) {
             ambientTweens.push(
               gsap.to(".hero-water-shimmer", {
@@ -304,6 +307,17 @@ export function HeroSection() {
                 ease: "sine.inOut",
                 repeat: -1,
                 yoyo: true,
+              }),
+              createSheenTween(".hero-ribbon-sheen", {
+                repeatDelay: 5.4,
+                delay: 0.8,
+              })
+            );
+          } else {
+            ambientTweens.push(
+              createSheenTween(".hero-ribbon-sheen", {
+                repeatDelay: 5.8,
+                delay: 0.8,
               })
             );
           }
@@ -497,6 +511,47 @@ export function HeroSection() {
             );
         }
       );
+
+      // Subtle Desktop Pointer-Driven Sky Depth Parallax (scoped & cleanly removed on revert)
+      mm.add(
+        "(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const sec = sectionRef.current;
+          const sprites = sec?.querySelector<HTMLElement>(".hero-sprites-parallax");
+          const baseImg = sec?.querySelector<HTMLElement>(".hero-artwork-img");
+          if (!sec || !sprites || !baseImg) return;
+
+          const xSprites = gsap.quickTo(sprites, "x", { duration: 0.65, ease: "power2.out" });
+          const ySprites = gsap.quickTo(sprites, "y", { duration: 0.65, ease: "power2.out" });
+          const xBase = gsap.quickTo(baseImg, "x", { duration: 0.85, ease: "power2.out" });
+          const yBase = gsap.quickTo(baseImg, "y", { duration: 0.85, ease: "power2.out" });
+
+          const onMove = (e: PointerEvent) => {
+            const r = sec.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            const nx = (e.clientX - r.left) / r.width - 0.5;
+            const ny = (e.clientY - r.top) / r.height - 0.5;
+            xSprites(nx * 14);
+            ySprites(ny * 9);
+            xBase(nx * -5);
+            yBase(ny * -3);
+          };
+
+          const onLeave = () => {
+            xSprites(0);
+            ySprites(0);
+            xBase(0);
+            yBase(0);
+          };
+
+          sec.addEventListener("pointermove", onMove, { passive: true });
+          sec.addEventListener("pointerleave", onLeave);
+          return () => {
+            sec.removeEventListener("pointermove", onMove);
+            sec.removeEventListener("pointerleave", onLeave);
+          };
+        }
+      );
     },
     { scope: sectionRef }
   );
@@ -678,7 +733,7 @@ export function HeroSection() {
           </div>
 
           <div
-            className="hero-brand-reveal gnm-gradient-bar absolute z-10 flex flex-col items-center justify-center text-white font-futura-regular uppercase text-center"
+            className="hero-brand-reveal gnm-gradient-bar absolute z-10 flex flex-col items-center justify-center text-white font-futura-regular uppercase text-center overflow-hidden"
             style={{
               left: "calc(141.34 * var(--u))",
               top: "calc(974.99 * var(--u))",
@@ -686,6 +741,7 @@ export function HeroSection() {
               height: "calc(51.01 * var(--u))",
             }}
           >
+            <span aria-hidden="true" className="sheen-beam hero-ribbon-sheen" />
             <span
               style={{
                 fontSize: "calc(18.5 * var(--u))",
@@ -730,10 +786,10 @@ export function HeroSection() {
           {HERO_FEATURES.map((feat) => (
             <div
               key={feat.labelTop + feat.labelBottom}
-              className="hero-feature-item"
+              className="hero-feature-item hover-group pointer-events-auto cursor-default"
             >
               <div
-                className="absolute z-10"
+                className="hover-lift-icon absolute z-10"
                 style={{
                   left: `calc(${feat.x} * var(--u))`,
                   top: `calc(${feat.y} * var(--u))`,
@@ -848,7 +904,8 @@ export function HeroSection() {
               fetchPriority="high"
               className="w-full h-auto mb-2"
             />
-            <div className="gnm-gradient-bar py-1.5 px-3 text-center text-white font-futura-regular uppercase tracking-[0.16em] text-xs sm:text-sm leading-snug">
+            <div className="relative overflow-hidden gnm-gradient-bar py-1.5 px-3 text-center text-white font-futura-regular uppercase tracking-[0.16em] text-xs sm:text-sm leading-snug">
+              <span aria-hidden="true" className="sheen-beam hero-ribbon-sheen" />
               <div>2027&apos;s BIGGEST</div>
               <div>PRE-MARKET OPPORTUNITY</div>
             </div>

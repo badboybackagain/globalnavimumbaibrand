@@ -5,7 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { CropImage } from "@/components/ui/CropImage";
-import { attachSectionParallax } from "@/components/animations/motionHelpers";
+import {
+  attachSectionParallax,
+  createSectionIdleController,
+} from "@/components/animations/motionHelpers";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -124,12 +127,86 @@ export function FutureCitySection() {
     () => {
       const mm = gsap.matchMedia();
 
-      // DESKTOP: Immersive Two-Act Curtain + Zoom-Settle + Continuous Parallax
+      // DESKTOP: Immersive Two-Act Curtain + Zoom-Settle + Continuous Parallax + Resting Motion
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
           const desktopCanvas =
             sectionRef.current?.querySelector<HTMLElement>(".pdf-canvas-section") || null;
+
+          // Resting-state ambient controller (starts after lower act settles, auto-paused offscreen)
+          const idleCtrl = createSectionIdleController(sectionRef.current, () => {
+            const loops: gsap.core.Animation[] = [];
+
+            // 1. Cinematic panoramic drift inside the 30-Acres township hero frame
+            const heroAmbient = desktopCanvas?.querySelector<HTMLElement>(
+              ".fc-hero-mask .crop-ambient-layer"
+            );
+            if (heroAmbient) {
+              loops.push(
+                gsap.to(heroAmbient, {
+                  scale: 1.048,
+                  xPercent: 1.6,
+                  duration: 14,
+                  ease: "sine.inOut",
+                  repeat: -1,
+                  yoyo: true,
+                })
+              );
+            }
+
+            // 2. Gentle slow drift inside the 3 amenity photos
+            AMENITIES.forEach((_, idx) => {
+              const amLayer = desktopCanvas?.querySelector<HTMLElement>(
+                `.fc-amenity-img-${idx} .crop-ambient-layer`
+              );
+              if (amLayer) {
+                loops.push(
+                  gsap.to(amLayer, {
+                    scale: 1.038,
+                    xPercent: idx % 2 === 0 ? -1.1 : 1.1,
+                    duration: 12 + idx * 1.4,
+                    ease: "sine.inOut",
+                    repeat: -1,
+                    yoyo: true,
+                    delay: idx * 0.5,
+                  })
+                );
+              }
+            });
+
+            // 3. Calm sequential wave across the 5 numbered orange badges (1..5)
+            loops.push(
+              gsap.to(".fc-feature-badge-item", {
+                scale: 1.08,
+                y: -2,
+                duration: 0.9,
+                ease: "sine.inOut",
+                stagger: {
+                  each: 0.65,
+                  repeat: -1,
+                  yoyo: true,
+                },
+              })
+            );
+
+            // 4. Sequential generational icon highlights ("children / adults / seniors / inclusive")
+            loops.push(
+              gsap.to(".fc-gen-icon", {
+                scale: 1.08,
+                y: -2.5,
+                duration: 1.0,
+                ease: "sine.inOut",
+                stagger: {
+                  each: 0.72,
+                  repeat: -1,
+                  yoyo: true,
+                },
+              })
+            );
+
+            return loops;
+          });
 
           // Upper Act: 30 Acres Township Curtain + Zoom-Settle + 3 Sequential Amenities
           const upperTl = gsap.timeline({
@@ -234,9 +311,10 @@ export function FutureCitySection() {
             defaults: { ease: "power3.out" },
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 46%",
+              start: "top 60%",
               toggleActions: "play none none reverse",
             },
+            onComplete: () => idleCtrl.activate(),
           });
 
           lowerTl.fromTo(
@@ -323,6 +401,45 @@ export function FutureCitySection() {
 
           // Continuous full-viewport parallax depth across all 9 township & feature photos
           attachSectionParallax(desktopCanvas, sectionRef.current);
+
+          // Interactive pointer hover coordination across the 5 Modern Living cards & 3 Amenities
+          const cleanups: (() => void)[] = [];
+          if (window.matchMedia("(hover: hover)").matches && desktopCanvas) {
+            FEATURES.forEach((_, idx) => {
+              const cardImg = desktopCanvas.querySelector<HTMLElement>(`.fc-feature-img-${idx}`);
+              const badge = desktopCanvas.querySelector<HTMLElement>(`.fc-feature-badge-${idx}`);
+              const bar = desktopCanvas.querySelector<HTMLElement>(`.fc-feature-bar-${idx}`);
+              const label = desktopCanvas.querySelector<HTMLElement>(`.fc-feature-label-${idx}`);
+              const hoverInner = cardImg?.querySelector<HTMLElement>(".crop-hover-layer");
+
+              const onEnter = () => {
+                if (hoverInner) gsap.to(hoverInner, { scale: 1.06, duration: 0.55, ease: "power3.out", overwrite: "auto" });
+                if (badge) gsap.to(badge, { scale: 1.14, duration: 0.32, ease: "back.out(2)", overwrite: "auto" });
+                if (bar) gsap.to(bar, { scaleX: 1.45, transformOrigin: "left center", duration: 0.38, ease: "power3.out", overwrite: "auto" });
+                if (label) gsap.to(label, { color: "#f6851f", duration: 0.3, ease: "power2.out", overwrite: "auto" });
+              };
+              const onLeave = () => {
+                if (hoverInner) gsap.to(hoverInner, { scale: 1, duration: 0.55, ease: "power3.out", overwrite: "auto" });
+                if (badge) gsap.to(badge, { scale: 1, duration: 0.32, ease: "power2.out", overwrite: "auto" });
+                if (bar) gsap.to(bar, { scaleX: 1, duration: 0.38, ease: "power3.out", overwrite: "auto" });
+                if (label) gsap.to(label, { color: "#414143", duration: 0.3, ease: "power2.out", overwrite: "auto" });
+              };
+
+              [cardImg, badge, label].forEach((el) => {
+                el?.addEventListener("pointerenter", onEnter);
+                el?.addEventListener("pointerleave", onLeave);
+                cleanups.push(() => {
+                  el?.removeEventListener("pointerenter", onEnter);
+                  el?.removeEventListener("pointerleave", onLeave);
+                });
+              });
+            });
+          }
+
+          return () => {
+            idleCtrl.destroy();
+            cleanups.forEach((fn) => fn());
+          };
         }
       );
 
@@ -424,7 +541,7 @@ export function FutureCitySection() {
 
         {/* Main 30 Acres Township Image */}
         <div
-          className="fc-hero-mask absolute group"
+          className="fc-hero-mask hover-card absolute group cursor-default"
           style={{
             left: "calc(124.351 * var(--u))",
             top: "calc(159.08 * var(--u))",
@@ -439,7 +556,6 @@ export function FutureCitySection() {
             imgRect={{ x: 67.22, y: 27.62, w: 792.12, h: 565.73 }}
             cornerClass="corner-tr-hero"
             className="w-full h-full"
-            imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           />
         </div>
 
@@ -478,7 +594,7 @@ export function FutureCitySection() {
         {AMENITIES.map((am, idx) => (
           <div key={am.label}>
             <div
-              className={`fc-amenity-img-${idx} absolute group`}
+              className={`fc-amenity-img-${idx} hover-card absolute group cursor-default`}
               style={{
                 left: `calc(${am.box.x} * var(--u))`,
                 top: `calc(${am.box.y} * var(--u))`,
@@ -493,7 +609,6 @@ export function FutureCitySection() {
                 imgRect={am.imgRect}
                 cornerClass="corner-tr-amenity"
                 className="w-full h-full"
-                imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </div>
             {/* Orange Accent Bar */}
@@ -559,7 +674,7 @@ export function FutureCitySection() {
         {FEATURES.map((feat, idx) => (
           <React.Fragment key={feat.num}>
             <div
-              className={`fc-feature-img-${idx} absolute group`}
+              className={`fc-feature-img-${idx} absolute group cursor-default`}
               style={{
                 left: `calc(${feat.box.x} * var(--u))`,
                 top: `calc(${feat.box.y} * var(--u))`,
@@ -574,13 +689,12 @@ export function FutureCitySection() {
                 imgRect={feat.imgRect}
                 cornerClass="corner-tr-feature"
                 className="w-full h-full"
-                imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </div>
 
             {/* Orange Numbered Circle Badge overlapping left edge */}
             <div
-              className={`fc-feature-badge-${idx} absolute z-20 rounded-full bg-[#f6851f] border-white flex items-center justify-center font-futura-bold text-white`}
+              className={`fc-feature-badge-${idx} fc-feature-badge-item absolute z-20 rounded-full bg-[#f6851f] border-white flex items-center justify-center font-futura-bold text-white cursor-default`}
               style={{
                 left: `calc(${feat.circleX} * var(--u))`,
                 top: `calc(${feat.circleY} * var(--u))`,
@@ -665,9 +779,9 @@ export function FutureCitySection() {
 
         {/* 4 Generational Icons & Descriptions */}
         {GENERATIONS.map((gen) => (
-          <div key={gen.icon} className="fc-gen-item">
+          <div key={gen.icon} className="fc-gen-item hover-group">
             <div
-              className="absolute"
+              className="fc-gen-icon hover-lift-icon absolute"
               style={{
                 left: `calc(${gen.iconX} * var(--u))`,
                 top: "calc(941.2 * var(--u))",
