@@ -355,6 +355,24 @@ export function ClosingSection() {
           </span>
         </div>
 
+        <p
+          className="absolute inset-x-0 text-center font-futura-medium text-[#231f20]"
+          style={{
+            top: "calc(850 * var(--u))",
+            fontSize: "clamp(16px, calc(20 * var(--u)), 22px)",
+          }}
+        >
+          Designed and Developed by:{" "}
+          <a
+            href="https://nirosha.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-futura-bold text-[#d43f27] transition-colors duration-200 hover:text-[#f6851f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6851f]"
+          >
+            Team Nirosha
+          </a>
+        </p>
+
         {/* Bottom Legal Disclaimer */}
         <footer
           className="closing-meta absolute inset-x-0 text-center font-futura-book text-[#231f20]"
@@ -419,6 +437,18 @@ export function ClosingSection() {
             <div>2027&apos;s BIGGEST</div>
             <div>PRE-MARKET OPPORTUNITY</div>
           </div>
+
+          <p className="mb-8 font-futura-medium text-[#231f20] text-base sm:text-lg leading-relaxed">
+            Designed and Developed by:{" "}
+            <a
+              href="https://nirosha.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-futura-bold text-[#d43f27] transition-colors duration-200 hover:text-[#f6851f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6851f]"
+            >
+              Team Nirosha
+            </a>
+          </p>
 
           {/* MahaRERA */}
           <div className="closing-m-meta flex items-center justify-center gap-3 mb-8">
