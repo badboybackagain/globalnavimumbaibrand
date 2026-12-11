@@ -17,49 +17,50 @@ const UPPER_BLOCKS = [
   {
     src: "/assets/images/p3-metro.webp",
     alt: "Operational and upcoming Navi Mumbai Metro corridor",
-    box: { x: 90.373, y: 161.452, w: 241.08, h: 218.457 },
+    box: { x: 88, y: 126, w: 196, h: 178 },
     imgRect: { x: 3.77, y: 161.45, w: 327.69, h: 218.46 },
-    textX: 356.96,
+    textX: 300,
+    textW: 368,
     clipFrom: "inset(0 100% 0 0)",
     slideFrom: { xPercent: -102, yPercent: 0 },
     headingLines: [
-      "CONNECTING MORE NEIGHBOURHOODS,",
-      "BUSINESS HUBS AND EMPLOYMENT CENTRES.",
+      "Connecting more neighbourhoods,",
+      "business hubs and employment centres.",
     ],
     bullets: [
-      "Operational Navi Mumbai Metro Line 1",
+      "Operational Metro Line 1",
       "Metro Line 12 corridor",
       "Approved Metro Line 12A",
-      "Proposed Navi Mumbai Metro extensions",
+      "Proposed Metro extensions",
     ],
   },
   {
     src: "/assets/images/p3-tunnel.webp",
     alt: "Kharghar-Turbhe Link Road and Airoli-Katai Naka tunnel corridor",
-    box: { x: 742.923, y: 160.349, w: 241.08, h: 219.56 },
+    box: { x: 684, y: 126, w: 196, h: 178 },
     imgRect: { x: 717.37, y: 44.52, w: 509.42, h: 337.27 },
-    textX: 1009.52,
+    textX: 896,
+    textW: 374,
     clipFrom: "inset(100% 0 0 0)",
     slideFrom: { xPercent: 0, yPercent: 102 },
     headingLines: [
-      "BRINGING ESTABLISHED",
-      "NAVI MUMBAI CLOSER TO ITS",
-      "EMERGING GROWTH CORRIDOR.",
+      "Bringing established Navi Mumbai",
+      "closer to its emerging growth corridor.",
     ],
     bullets: ["Kharghar–Turbhe Link Road", "Airoli–Katai Naka Corridor"],
   },
   {
     src: "/assets/images/p3-highway.webp",
     alt: "Highway upgrades and multi-level interchanges across Navi Mumbai",
-    box: { x: 1313.573, y: 160.349, w: 241.08, h: 219.56 },
+    box: { x: 1288, y: 126, w: 196, h: 178 },
     imgRect: { x: 1264.49, y: 158.09, w: 339.25, h: 221.82 },
-    textX: 1580.16,
+    textX: 1500,
+    textW: 360,
     clipFrom: "inset(0 0 0 100%)",
     slideFrom: { xPercent: 102, yPercent: 0 },
     headingLines: [
-      "CREATING BETTER ROAD",
-      "CONNECTIVITY AND MORE TRAVEL",
-      "OPTIONS ACROSS THE REGION.",
+      "Creating better road connectivity",
+      "and more travel options across the region.",
     ],
     bullets: [
       "Mumbra –Panvel Highway upgrades",
@@ -159,7 +160,7 @@ export function InfrastructureSection() {
 
       // DESKTOP: Triggered Two-Act Choreography + Continuous Scroll Parallax + Resting Ambient Loops & Hover
       mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
         () => {
           const desktopCanvas =
             sectionRef.current?.querySelector<HTMLElement>(".pdf-canvas-section") || null;
@@ -374,11 +375,11 @@ export function InfrastructureSection() {
               const titleEl = txtBox?.querySelector<HTMLElement>("h3");
               const onEnter = () => {
                 if (hoverInner) gsap.to(hoverInner, { scale: 1.055, duration: 0.55, ease: "power3.out", overwrite: "auto" });
-                if (titleEl) gsap.to(titleEl, { color: "#f6851f", duration: 0.3, ease: "power2.out", overwrite: "auto" });
+                if (titleEl) gsap.to(titleEl, { color: "#d43f27", duration: 0.3, ease: "power2.out", overwrite: "auto" });
               };
               const onLeave = () => {
                 if (hoverInner) gsap.to(hoverInner, { scale: 1, duration: 0.55, ease: "power3.out", overwrite: "auto" });
-                if (titleEl) gsap.to(titleEl, { color: "#414143", duration: 0.3, ease: "power2.out", overwrite: "auto" });
+                if (titleEl) gsap.to(titleEl, { color: "#f6851f", duration: 0.3, ease: "power2.out", overwrite: "auto" });
               };
               [imgBox, txtBox].forEach((el) => {
                 el?.addEventListener("pointerenter", onEnter);
@@ -423,9 +424,9 @@ export function InfrastructureSection() {
         }
       );
 
-      // MOBILE & TABLET (< 1024px): Spatial card entrances
+      // MOBILE & TABLET (< 1280px): Spatial card entrances
       mm.add(
-        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        "(max-width: 1279px) and (prefers-reduced-motion: no-preference)",
         () => {
           gsap.from(".infra-m-upper", {
             x: (i: number) => (i % 2 === 0 ? -44 : 44),
@@ -467,22 +468,22 @@ export function InfrastructureSection() {
       id="infrastructure"
       ref={sectionRef}
       aria-label="Infrastructure Revolution"
-      className="relative w-full bg-white overflow-hidden scroll-mt-[52px]"
+      className="relative w-full bg-white overflow-hidden scroll-mt-[64px]"
     >
       {/* ================= DESKTOP EXACT 1920x1080 COMPOSITION ================= */}
-      <div className="hidden lg:block pdf-canvas-section">
+      <div className="hidden xl:block pdf-canvas-section">
         {/* Heading 1 */}
         <div
           className="absolute overflow-hidden"
           style={{
             left: "calc(88.09 * var(--u))",
-            top: "calc(81 * var(--u))",
+            top: "calc(52 * var(--u))",
           }}
         >
           <h2
             className="infra-heading-1 font-futura-medium uppercase text-[#414143]"
             style={{
-              fontSize: "calc(28 * var(--u))",
+              fontSize: "clamp(23px, calc(28 * var(--u)), 29px)",
               lineHeight: 1.15,
             }}
           >
@@ -508,6 +509,7 @@ export function InfrastructureSection() {
                 alt={blk.alt}
                 box={blk.box}
                 imgRect={blk.imgRect}
+                fitCover
                 className="w-full h-full cursor-default"
               />
             </div>
@@ -516,15 +518,15 @@ export function InfrastructureSection() {
               className={`infra-upper-text-${idx} absolute font-futura-medium`}
               style={{
                 left: `calc(${blk.textX} * var(--u))`,
-                top: "calc(157 * var(--u))",
-                width: "calc(365 * var(--u))",
+                top: "calc(120 * var(--u))",
+                width: `calc(${blk.textW} * var(--u))`,
               }}
             >
               <h3
-                className="text-[#414143] uppercase"
+                className="text-[#f6851f]"
                 style={{
-                  fontSize: "calc(16.62 * var(--u))",
-                  lineHeight: 1.2,
+                  fontSize: "clamp(15.5px, calc(17.5 * var(--u)), 18.5px)",
+                  lineHeight: 1.28,
                 }}
               >
                 {blk.headingLines.map((line) => (
@@ -534,11 +536,11 @@ export function InfrastructureSection() {
                 ))}
               </h3>
               <ul
-                className="text-[#515254]"
+                className="text-[#515254] space-y-[3px]"
                 style={{
-                  marginTop: "calc(14 * var(--u))",
-                  fontSize: "calc(14.6 * var(--u))",
-                  lineHeight: 1.52,
+                  marginTop: "calc(8 * var(--u))",
+                  fontSize: "clamp(14.5px, calc(15 * var(--u)), 16px)",
+                  lineHeight: 1.44,
                 }}
               >
                 {blk.bullets.map((b) => (
@@ -547,9 +549,9 @@ export function InfrastructureSection() {
                       aria-hidden="true"
                       className="inline-block shrink-0 bg-[#f6851f]"
                       style={{
-                        width: "calc(6.5 * var(--u))",
-                        height: "calc(6.5 * var(--u))",
-                        marginTop: "calc(7 * var(--u))",
+                        width: "6px",
+                        height: "6px",
+                        marginTop: "0.48em",
                       }}
                     />
                     <span>{b}</span>
@@ -566,7 +568,7 @@ export function InfrastructureSection() {
           className="infra-divider-1 absolute bg-[#cecfd1]"
           style={{
             left: "calc(90.37 * var(--u))",
-            top: "calc(434.65 * var(--u))",
+            top: "calc(448 * var(--u))",
             width: "calc(1741.28 * var(--u))",
             height: "calc(1.04 * var(--u))",
           }}
@@ -577,13 +579,13 @@ export function InfrastructureSection() {
           className="absolute overflow-hidden"
           style={{
             left: "calc(90.37 * var(--u))",
-            top: "calc(475 * var(--u))",
+            top: "calc(486 * var(--u))",
           }}
         >
           <h2
             className="infra-heading-2 font-futura-medium uppercase text-[#414143]"
             style={{
-              fontSize: "calc(28 * var(--u))",
+              fontSize: "clamp(23px, calc(28 * var(--u)), 29px)",
               lineHeight: 1.15,
             }}
           >
@@ -617,11 +619,11 @@ export function InfrastructureSection() {
               className={`infra-lower-caption-${idx} absolute font-futura-medium uppercase text-[#f6851f] cursor-default`}
               style={{
                 left: `calc(${card.box.x} * var(--u))`,
-                top: "calc(771 * var(--u))",
-                width: `calc(${card.box.w + 30} * var(--u))`,
-                fontSize: "calc(18.33 * var(--u))",
-                lineHeight: 1.2,
-                letterSpacing: "0.14em",
+                top: "calc(770 * var(--u))",
+                width: `calc(${card.box.w + 45} * var(--u))`,
+                fontSize: "clamp(14px, calc(17.5 * var(--u)), 18.5px)",
+                lineHeight: 1.25,
+                letterSpacing: "0.1em",
               }}
             >
               {card.captionLines.map((line) => (
@@ -676,8 +678,8 @@ export function InfrastructureSection() {
                 left: `calc(${dim.labelX} * var(--u))`,
                 top: "calc(917 * var(--u))",
                 transform: "translateX(-50%)",
-                fontSize: "calc(14.1 * var(--u))",
-                lineHeight: 1.2,
+                fontSize: "clamp(13.5px, calc(15 * var(--u)), 16px)",
+                lineHeight: 1.25,
               }}
             >
               {dim.label}
@@ -720,8 +722,8 @@ export function InfrastructureSection() {
         </div>
       </div>
 
-      {/* ================= MOBILE & TABLET ADAPTATION (< 1024px) ================= */}
-      <div className="lg:hidden py-10 px-4 sm:px-8 bg-white">
+      {/* ================= MOBILE & TABLET ADAPTATION (< 1280px) ================= */}
+      <div className="xl:hidden py-10 px-4 sm:px-8 bg-white">
         <h2 className="font-futura-medium uppercase text-[#414143] text-xl sm:text-2xl leading-snug mb-6">
           NAVI MUMBAI&apos;S NEXT HOTSPOT. POWERED BY A MASSIVE{" "}
           <span className="text-[#f6851f]">INFRASTRUCTURE REVOLUTION.</span>
@@ -739,15 +741,15 @@ export function InfrastructureSection() {
                 className="w-full"
               />
               <div className="font-futura-medium">
-                <h3 className="text-[#414143] uppercase text-sm font-medium leading-snug">
+                <h3 className="text-[#f6851f] text-base sm:text-lg font-medium leading-snug">
                   {blk.headingLines.join(" ")}
                 </h3>
-                <ul className="mt-2 space-y-1 text-[#515254] text-xs sm:text-sm">
+                <ul className="mt-2.5 space-y-2 text-[#515254] text-[15px] sm:text-base leading-[1.55]">
                   {blk.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2">
+                    <li key={b} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="inline-block w-1.5 h-1.5 bg-[#f6851f] mt-1.5 shrink-0"
+                        className="inline-block w-1.5 h-1.5 bg-[#f6851f] mt-2 shrink-0"
                       />
                       <span>{b}</span>
                     </li>
@@ -776,7 +778,7 @@ export function InfrastructureSection() {
                 mobileAspect="aspect-[16/10]"
                 className="w-full"
               />
-              <p className="font-futura-medium uppercase text-[#f6851f] text-sm tracking-[0.12em]">
+              <p className="font-futura-medium uppercase text-[#f6851f] text-[15px] tracking-[0.1em]">
                 {card.captionLines.join(" ")}
               </p>
             </div>
@@ -796,7 +798,7 @@ export function InfrastructureSection() {
                 alt={dim.label}
                 className="h-9 w-auto object-contain"
               />
-              <p className="font-futura-medium uppercase text-[#515254] text-xs">
+              <p className="font-futura-medium uppercase text-[#515254] text-[13px] sm:text-sm">
                 {dim.label}
               </p>
             </div>

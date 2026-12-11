@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { createSheenTween } from "@/components/animations/motionHelpers";
+import { useLeadModal } from "@/components/lead/LeadContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -217,6 +218,7 @@ function HeroArtworkEffects({ isDesktop }: { isDesktop: boolean }) {
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const { openModal } = useLeadModal();
 
   useGSAP(
     () => {
@@ -289,7 +291,7 @@ export function HeroSection() {
           );
 
           // 4. Waterfront Shimmer, Transit Glints & Ribbon Light Sheen (desktop)
-          if (window.innerWidth >= 1024) {
+          if (window.innerWidth >= 1280) {
             ambientTweens.push(
               gsap.to(".hero-water-shimmer", {
                 xPercent: 12,
@@ -462,6 +464,17 @@ export function HeroSection() {
               clearProps: "transform",
             },
             0.5
+          )
+          .from(
+            ".hero-cta-strip",
+            {
+              y: 16,
+              opacity: 0,
+              duration: 0.55,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            },
+            0.56
           );
 
         return () => {
@@ -471,12 +484,12 @@ export function HeroSection() {
 
       // Desktop Scroll-Driven Parallax & Hero-to-Connectivity Transition
       mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
         () => {
           const exitTl = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 52px",
+              start: "top 64px",
               end: "bottom top",
               scrub: 0.75,
             },
@@ -515,7 +528,7 @@ export function HeroSection() {
 
       // Subtle Desktop Pointer-Driven Sky Depth Parallax (scoped & cleanly removed on revert)
       mm.add(
-        "(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 1280px) and (hover: hover) and (prefers-reduced-motion: no-preference)",
         () => {
           const sec = sectionRef.current;
           const sprites = sec?.querySelector<HTMLElement>(".hero-sprites-parallax");
@@ -562,10 +575,13 @@ export function HeroSection() {
       id="home"
       ref={sectionRef}
       aria-label="Global Navi Mumbai Hero"
-      className="relative w-full bg-white overflow-hidden scroll-mt-[52px]"
+      className="relative w-full bg-white overflow-hidden scroll-mt-[64px]"
     >
-      {/* ================= DESKTOP EXACT 1920x1080 COMPOSITION ================= */}
-      <div className="hidden lg:block pdf-canvas-section">
+      {/* ================= DESKTOP EXACT 1920 COMPOSITION ================= */}
+      <div
+        className="hidden xl:block pdf-canvas-section"
+        style={{ height: "calc(1140 * var(--u))" }}
+      >
         {/* Top-left developer logos */}
         <div
           className="hero-top-meta absolute z-20"
@@ -601,55 +617,50 @@ export function HeroSection() {
 
         {/* Top-right MahaRERA details & QR code */}
         <div
-          className="hero-top-meta absolute z-20 text-left font-gotham text-[#231f20]"
+          className="hero-top-meta absolute z-20 flex items-center gap-[14px]"
           style={{
-            left: "calc(1600.64 * var(--u))",
-            top: "calc(50.5 * var(--u))",
-            width: "calc(212 * var(--u))",
+            right: "calc(53 * var(--u))",
+            top: "calc(48 * var(--u))",
           }}
         >
-          <p
-            style={{
-              fontSize: "calc(14.44 * var(--u))",
-              lineHeight: 1.15,
-              letterSpacing: "0.01em",
-            }}
-          >
-            MahaRERA Registration No:
-          </p>
-          <p
-            style={{
-              fontSize: "calc(20.86 * var(--u))",
-              lineHeight: 1.2,
-              marginTop: "calc(2 * var(--u))",
-            }}
-          >
-            PM1270002601669
-          </p>
-          <p
-            style={{
-              fontSize: "calc(11.04 * var(--u))",
-              lineHeight: 1.2,
-              marginTop: "calc(2 * var(--u))",
-            }}
-          >
-            https://maharera.maharashtra.gov.in
-          </p>
-        </div>
+          <div className="font-gotham text-[#231f20] text-right whitespace-nowrap">
+            <p
+              style={{
+                fontSize: "clamp(11.5px, calc(13.8 * var(--u)), 14.5px)",
+                lineHeight: 1.15,
+                letterSpacing: "0.01em",
+              }}
+            >
+              MahaRERA Registration No:
+            </p>
+            <p
+              style={{
+                fontSize: "clamp(15px, calc(19.5 * var(--u)), 21px)",
+                lineHeight: 1.2,
+                marginTop: "2px",
+              }}
+            >
+              PM1270002601669
+            </p>
+            <p
+              style={{
+                fontSize: "clamp(10.5px, calc(11.4 * var(--u)), 12px)",
+                lineHeight: 1.2,
+                marginTop: "2px",
+              }}
+            >
+              https://maharera.maharashtra.gov.in
+            </p>
+          </div>
 
-        <div
-          className="hero-top-meta absolute z-20"
-          style={{
-            left: "calc(1814.5 * var(--u))",
-            top: "calc(53.0 * var(--u))",
-            width: "calc(52.53 * var(--u))",
-            height: "calc(52.53 * var(--u))",
-          }}
-        >
           <img
             src="/assets/logos/maharera-qr.svg"
             alt="MahaRERA Registration QR Code PM1270002601669"
-            className="w-full h-full object-contain"
+            style={{
+              width: "clamp(46px, calc(54 * var(--u)), 56px)",
+              height: "clamp(46px, calc(54 * var(--u)), 56px)",
+            }}
+            className="shrink-0 object-contain"
           />
         </div>
 
@@ -834,11 +845,27 @@ export function HeroSection() {
               }}
             />
           ))}
+          {/* Reserved Hero Single CTA (zero overlap with illustration, branding, tagline or icons) */}
+          <div
+            className="hero-cta-strip pointer-events-auto absolute z-20"
+            style={{
+              left: "calc(708.25 * var(--u))",
+              top: "calc(1050 * var(--u))",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => openModal()}
+              className="px-7 py-3 bg-[#f6851f] hover:bg-[#d43f27] text-white font-futura-medium uppercase text-[13px] xl:text-[14px] tracking-[0.16em] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
+            >
+              Enquire Now
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* ================= MOBILE & TABLET ADAPTATION (< 1024px) ================= */}
-      <div className="lg:hidden px-4 sm:px-8 pt-6 pb-10 bg-white">
+      {/* ================= MOBILE & TABLET ADAPTATION (< 1280px) ================= */}
+      <div className="xl:hidden px-4 sm:px-8 pt-6 pb-10 bg-white">
         {/* Top bar: Developer Logos + MahaRERA */}
         <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
           <div className="hero-top-meta flex items-center gap-3">
@@ -855,13 +882,13 @@ export function HeroSection() {
           </div>
           <div className="hero-top-meta flex items-center gap-2.5 ml-auto">
             <div className="font-gotham text-[#231f20] text-left">
-              <p className="text-[10px] sm:text-xs leading-tight">
+              <p className="text-[11px] sm:text-xs leading-tight">
                 MahaRERA Registration No:
               </p>
               <p className="text-sm sm:text-base font-medium leading-tight">
                 PM1270002601669
               </p>
-              <p className="text-[9px] sm:text-[10px] leading-tight">
+              <p className="text-[10.5px] sm:text-xs leading-tight">
                 https://maharera.maharashtra.gov.in
               </p>
             </div>
@@ -913,11 +940,23 @@ export function HeroSection() {
           </div>
 
           <div className="flex-1">
-            <div className="overflow-hidden mb-5">
+            <div className="overflow-hidden mb-4">
               <h1 className="hero-tagline-text font-aok text-[#333132] text-xl sm:text-2xl text-center md:text-left">
                 The emerging growth corridor of Navi Mumbai.
               </h1>
             </div>
+
+            {/* Hero Mobile & Tablet Single CTA */}
+            <div className="hero-cta-strip flex items-center justify-center md:justify-start mb-6">
+              <button
+                type="button"
+                onClick={() => openModal()}
+                className="px-6 py-2.5 bg-[#f6851f] hover:bg-[#d43f27] text-white font-futura-medium uppercase text-xs sm:text-[13px] tracking-[0.15em] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
+              >
+                Enquire Now
+              </button>
+            </div>
+
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-4 items-end">
               {HERO_FEATURES.map((feat) => (
                 <div

@@ -25,7 +25,7 @@ export function ClosingSection() {
 
       // DESKTOP: Triggered Cinematic Finale Curtain & Brand Reveal + Gentle Living Globe & Ribbon Sheen
       mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
         () => {
           const idleCtrl = createSectionIdleController(sectionRef.current, () => [
             gsap.to(".closing-globe-img", {
@@ -115,9 +115,9 @@ export function ClosingSection() {
         }
       );
 
-      // MOBILE & TABLET (< 1024px)
+      // MOBILE & TABLET (< 1280px)
       mm.add(
-        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        "(max-width: 1279px) and (prefers-reduced-motion: no-preference)",
         () => {
           const idleCtrl = createSectionIdleController(sectionRef.current, () => [
             gsap.to(".closing-globe-img", {
@@ -146,9 +146,9 @@ export function ClosingSection() {
 
           mTl
             .from(".closing-m-logos", {
-              y: 18,
+              y: 16,
               opacity: 0,
-              duration: 0.7,
+              duration: 0.55,
               ease: "power3.out",
               clearProps: "transform,opacity",
             })
@@ -157,23 +157,23 @@ export function ClosingSection() {
               {
                 clipPath: "inset(0 50% 0 50%)",
                 opacity: 0,
-                duration: 0.85,
+                duration: 0.65,
                 ease: "power3.out",
                 clearProps: "clipPath,opacity",
               },
-              "-=0.35"
+              "-=0.4"
             )
             .from(
               ".closing-m-meta",
               {
-                y: 12,
+                y: 10,
                 opacity: 0,
-                duration: 0.65,
-                stagger: 0.1,
+                duration: 0.5,
+                stagger: 0.08,
                 ease: "power2.out",
                 clearProps: "transform,opacity",
               },
-              "-=0.4"
+              "-=0.45"
             );
 
           return () => idleCtrl.destroy();
@@ -188,61 +188,59 @@ export function ClosingSection() {
       id="closing"
       ref={sectionRef}
       aria-label="Global Navi Mumbai Closing Brand Experience and Legal Disclaimer"
-      className="relative w-full bg-white overflow-hidden scroll-mt-[52px]"
+      className="relative w-full bg-white overflow-hidden scroll-mt-[64px]"
     >
       {/* ================= DESKTOP EXACT 1920x1080 COMPOSITION ================= */}
-      <div className="hidden lg:block pdf-canvas-section">
+      <div
+        className="hidden xl:block pdf-canvas-section"
+        style={{ height: "calc(1100 * var(--u))" }}
+      >
         {/* Top-right MahaRERA details & QR code */}
         <div
-          className="closing-meta absolute z-10 text-left font-gotham text-[#221f1f]"
+          className="closing-meta absolute z-10 flex items-center gap-[14px]"
           style={{
-            left: "calc(1608.68 * var(--u))",
-            top: "calc(56.5 * var(--u))",
-            width: "calc(198 * var(--u))",
+            right: "calc(53 * var(--u))",
+            top: "calc(52 * var(--u))",
           }}
         >
-          <p
-            style={{
-              fontSize: "calc(13.17 * var(--u))",
-              lineHeight: 1.15,
-            }}
-          >
-            MahaRERA Registration No:
-          </p>
-          <p
-            className="text-[#231f20]"
-            style={{
-              fontSize: "calc(19.16 * var(--u))",
-              lineHeight: 1.2,
-              marginTop: "calc(2 * var(--u))",
-            }}
-          >
-            PM1270002601669
-          </p>
-          <p
-            style={{
-              fontSize: "calc(10.07 * var(--u))",
-              lineHeight: 1.2,
-              marginTop: "calc(2 * var(--u))",
-            }}
-          >
-            https://maharera.maharashtra.gov.in
-          </p>
-        </div>
+          <div className="font-gotham text-[#221f1f] text-right whitespace-nowrap">
+            <p
+              style={{
+                fontSize: "clamp(11.5px, calc(13.5 * var(--u)), 14px)",
+                lineHeight: 1.15,
+              }}
+            >
+              MahaRERA Registration No:
+            </p>
+            <p
+              className="text-[#231f20]"
+              style={{
+                fontSize: "clamp(15px, calc(19.2 * var(--u)), 20px)",
+                lineHeight: 1.2,
+                marginTop: "2px",
+              }}
+            >
+              PM1270002601669
+            </p>
+            <p
+              style={{
+                fontSize: "clamp(10.5px, calc(11.4 * var(--u)), 12px)",
+                lineHeight: 1.2,
+                marginTop: "2px",
+              }}
+            >
+              https://maharera.maharashtra.gov.in
+            </p>
+          </div>
 
-        <div
-          className="closing-meta absolute z-10"
-          style={{
-            left: "calc(1805.8 * var(--u))",
-            top: "calc(54.7 * var(--u))",
-            width: "calc(59.1 * var(--u))",
-            height: "calc(59.2 * var(--u))",
-          }}
-        >
           <img
             src="/assets/logos/maharera-qr.svg"
             alt="MahaRERA Registration QR Code PM1270002601669"
-            className="w-full h-full object-contain"
+            style={{
+              width: "clamp(46px, calc(56 * var(--u)), 60px)",
+              height: "clamp(46px, calc(56 * var(--u)), 60px)",
+            }}
+            className="shrink-0 object-contain"
           />
         </div>
 
@@ -361,9 +359,9 @@ export function ClosingSection() {
         <footer
           className="closing-meta absolute inset-x-0 text-center font-futura-book text-[#231f20]"
           style={{
-            top: "calc(1025 * var(--u))",
-            fontSize: "calc(11.67 * var(--u))",
-            lineHeight: 1.43,
+            top: "calc(1008 * var(--u))",
+            fontSize: "clamp(12px, calc(12.8 * var(--u)), 14px)",
+            lineHeight: 1.48,
             paddingLeft: "calc(60 * var(--u))",
             paddingRight: "calc(60 * var(--u))",
           }}
@@ -373,8 +371,8 @@ export function ClosingSection() {
         </footer>
       </div>
 
-      {/* ================= MOBILE & TABLET ADAPTATION (< 1024px) ================= */}
-      <footer className="lg:hidden py-12 px-4 sm:px-8 bg-white border-t border-[#cecfd1]/50">
+      {/* ================= MOBILE & TABLET ADAPTATION (< 1280px) ================= */}
+      <footer className="xl:hidden pt-12 pb-24 lg:pb-12 px-4 sm:px-8 bg-white border-t border-[#cecfd1]/50">
         <div className="max-w-xl mx-auto flex flex-col items-center text-center">
           {/* Developer Logos */}
           <div className="closing-m-logos flex items-center justify-center gap-4 mb-6">
@@ -425,13 +423,13 @@ export function ClosingSection() {
           {/* MahaRERA */}
           <div className="closing-m-meta flex items-center justify-center gap-3 mb-8">
             <div className="font-gotham text-[#231f20] text-left">
-              <p className="text-[11px] leading-tight">
+              <p className="text-xs leading-tight">
                 MahaRERA Registration No:
               </p>
               <p className="text-base font-medium leading-tight">
                 PM1270002601669
               </p>
-              <p className="text-[10px] leading-tight">
+              <p className="text-[11px] leading-tight">
                 https://maharera.maharashtra.gov.in
               </p>
             </div>
@@ -443,7 +441,7 @@ export function ClosingSection() {
           </div>
 
           {/* Legal Disclaimer */}
-          <p className="closing-m-meta font-futura-book text-[#231f20] text-[10px] sm:text-xs leading-relaxed">
+          <p className="closing-m-meta font-futura-book text-[#231f20] text-xs sm:text-[13px] leading-[1.6]">
             {LEGAL_DISCLAIMER_LINE_1} {LEGAL_DISCLAIMER_LINE_2}
           </p>
         </div>

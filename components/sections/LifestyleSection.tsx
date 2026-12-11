@@ -16,26 +16,26 @@ const COLLAGE_STACK = [
   {
     src: "/assets/images/p4-iskcon-temple.webp",
     alt: "ISKCON Temple Kharghar",
-    box: { x: 433.324, y: 566.861, w: 270.314, h: 132.937 },
+    box: { x: 374, y: 612, w: 220, h: 139 },
     imgRect: { x: 395.55, y: 562.05, w: 327.26, h: 218.17 },
     pill: "ISKCON TEMPLE",
-    pillBox: { x: 446.022, y: 664.086, w: 128.283, h: 25.656 },
+    pillBox: { x: 386, y: 714, w: 142, h: 27 },
   },
   {
     src: "/assets/images/p4-central-park.webp",
     alt: "Central Park Kharghar",
-    box: { x: 433.324, y: 705.884, w: 270.314, h: 132.937 },
+    box: { x: 374, y: 760, w: 220, h: 139 },
     imgRect: { x: 393.56, y: 633.33, w: 331.23, h: 221.08 },
     pill: "CENTRAL PARK",
-    pillBox: { x: 446.022, y: 802.631, w: 128.283, h: 25.656 },
+    pillBox: { x: 386, y: 862, w: 142, h: 27 },
   },
   {
     src: "/assets/images/p4-little-world-mall.webp",
     alt: "Little World Mall Kharghar",
-    box: { x: 433.324, y: 844.906, w: 270.314, h: 132.937 },
+    box: { x: 374, y: 908, w: 220, h: 139 },
     imgRect: { x: 393.11, y: 765.68, w: 332.14, h: 214.71 },
     pill: "LITTLE WORLD MALL",
-    pillBox: { x: 446.022, y: 941.177, w: 153.939, h: 25.656 },
+    pillBox: { x: 386, y: 1010, w: 168, h: 27 },
   },
 ];
 
@@ -48,7 +48,7 @@ export function LifestyleSection() {
 
       // DESKTOP: Triggered khargharhills-Style Curtain & Zoom-Settle + Continuous Parallax + Ambient/Hover
       mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
         () => {
           const desktopCanvas =
             sectionRef.current?.querySelector<HTMLElement>(".pdf-canvas-section") || null;
@@ -318,9 +318,9 @@ export function LifestyleSection() {
         }
       );
 
-      // MOBILE & TABLET (< 1024px): Editorial spatial directional entrances
+      // MOBILE & TABLET (< 1280px): Editorial spatial directional entrances
       mm.add(
-        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        "(max-width: 1279px) and (prefers-reduced-motion: no-preference)",
         () => {
           gsap.from(".life-m-card", {
             x: (i: number) => (i % 2 === 0 ? -44 : 44),
@@ -348,22 +348,25 @@ export function LifestyleSection() {
       id="lifestyle"
       ref={sectionRef}
       aria-label="Global Lifestyle and Opportunities"
-      className="relative w-full bg-white overflow-hidden scroll-mt-[52px]"
+      className="relative w-full bg-white overflow-hidden scroll-mt-[64px]"
     >
-      {/* ================= DESKTOP EXACT 1920x1080 COMPOSITION ================= */}
-      <div className="hidden lg:block pdf-canvas-section">
+      {/* ================= DESKTOP EXACT EDITORIAL COMPOSITION ================= */}
+      <div
+        className="hidden xl:block pdf-canvas-section"
+        style={{ height: "calc(1140 * var(--u))" }}
+      >
         {/* Top Heading */}
         <div
           className="absolute overflow-hidden"
           style={{
             left: "calc(89.29 * var(--u))",
-            top: "calc(97 * var(--u))",
+            top: "calc(56 * var(--u))",
           }}
         >
           <h2
             className="life-heading-1 font-futura-medium uppercase text-[#414143]"
             style={{
-              fontSize: "calc(28 * var(--u))",
+              fontSize: "clamp(23px, calc(28 * var(--u)), 29px)",
               lineHeight: 1.15,
             }}
           >
@@ -377,16 +380,17 @@ export function LifestyleSection() {
           className="life-card-01 hover-card absolute group cursor-default"
           style={{
             left: "calc(89.285 * var(--u))",
-            top: "calc(174.339 * var(--u))",
-            width: "calc(614.354 * var(--u))",
-            height: "calc(250.152 * var(--u))",
+            top: "calc(128 * var(--u))",
+            width: "calc(505 * var(--u))",
+            height: "calc(256 * var(--u))",
           }}
         >
           <CropImage
             src="/assets/images/p4-connectivity.webp"
             alt="Global connectivity from Navi Mumbai across Mumbai and the world"
-            box={{ x: 89.285, y: 174.339, w: 614.354, h: 250.152 }}
+            box={{ x: 89.285, y: 128, w: 505, h: 256 }}
             imgRect={{ x: 76.55, y: 125.33, w: 693.82, h: 348.18 }}
+            fitCover
             className="w-full h-full"
           />
           <div
@@ -404,17 +408,17 @@ export function LifestyleSection() {
         <div
           className="life-copy-01 absolute font-futura-medium"
           style={{
-            left: "calc(721.64 * var(--u))",
-            top: "calc(175 * var(--u))",
-            width: "calc(225 * var(--u))",
+            left: "calc(614 * var(--u))",
+            top: "calc(126 * var(--u))",
+            width: "calc(330 * var(--u))",
           }}
         >
           <h3
             className="text-[#f6851f] uppercase"
             style={{
-              fontSize: "calc(9.7 * var(--u))",
-              letterSpacing: "0.24em",
-              lineHeight: 1.3,
+              fontSize: "clamp(14.5px, calc(15.5 * var(--u)), 17px)",
+              letterSpacing: "0.14em",
+              lineHeight: 1.32,
             }}
           >
             01 / GLOBAL CONNECTIVITY
@@ -422,9 +426,9 @@ export function LifestyleSection() {
           <p
             className="text-[#515254]"
             style={{
-              fontSize: "calc(12 * var(--u))",
-              lineHeight: 1.24,
-              marginTop: "calc(14 * var(--u))",
+              fontSize: "clamp(15px, calc(16 * var(--u)), 17px)",
+              lineHeight: 1.54,
+              marginTop: "calc(10 * var(--u))",
             }}
           >
             With modern metro networks, new tunnels, Atal Setu and Navi Mumbai
@@ -438,17 +442,18 @@ export function LifestyleSection() {
         <div
           className="life-card-02 hover-card absolute group cursor-default"
           style={{
-            left: "calc(1005.822 * var(--u))",
-            top: "calc(166.304 * var(--u))",
-            width: "calc(614.354 * var(--u))",
-            height: "calc(250.151 * var(--u))",
+            left: "calc(980 * var(--u))",
+            top: "calc(128 * var(--u))",
+            width: "calc(505 * var(--u))",
+            height: "calc(256 * var(--u))",
           }}
         >
           <CropImage
             src="/assets/images/p4-opportunities.webp"
             alt="Global corporate parks, hyperscale data centres and technology-led industries"
-            box={{ x: 1005.822, y: 166.304, w: 614.354, h: 250.151 }}
+            box={{ x: 980, y: 128, w: 505, h: 256 }}
             imgRect={{ x: 999.14, y: 14.47, w: 683.61, h: 441.62 }}
+            fitCover
             className="w-full h-full"
           />
           <div
@@ -466,17 +471,17 @@ export function LifestyleSection() {
         <div
           className="life-copy-02 absolute font-futura-medium"
           style={{
-            left: "calc(1638.18 * var(--u))",
-            top: "calc(165 * var(--u))",
-            width: "calc(235 * var(--u))",
+            left: "calc(1505 * var(--u))",
+            top: "calc(126 * var(--u))",
+            width: "calc(340 * var(--u))",
           }}
         >
           <h3
             className="text-[#f6851f] uppercase"
             style={{
-              fontSize: "calc(9.7 * var(--u))",
-              letterSpacing: "0.24em",
-              lineHeight: 1.3,
+              fontSize: "clamp(14.5px, calc(15.5 * var(--u)), 17px)",
+              letterSpacing: "0.14em",
+              lineHeight: 1.32,
             }}
           >
             02 / GLOBAL OPPORTUNITIES
@@ -484,9 +489,9 @@ export function LifestyleSection() {
           <p
             className="text-[#515254]"
             style={{
-              fontSize: "calc(12.16 * var(--u))",
-              lineHeight: 1.24,
-              marginTop: "calc(14 * var(--u))",
+              fontSize: "clamp(15px, calc(16 * var(--u)), 17px)",
+              lineHeight: 1.54,
+              marginTop: "calc(10 * var(--u))",
             }}
           >
             The emergence of corporate parks, hyperscale data centres and
@@ -502,7 +507,7 @@ export function LifestyleSection() {
           className="life-divider absolute bg-[#cecfd1]"
           style={{
             left: "calc(88.46 * var(--u))",
-            top: "calc(470.83 * var(--u))",
+            top: "calc(506 * var(--u))",
             width: "calc(1741.28 * var(--u))",
             height: "calc(1.04 * var(--u))",
           }}
@@ -513,13 +518,13 @@ export function LifestyleSection() {
           className="absolute overflow-hidden"
           style={{
             left: "calc(89.29 * var(--u))",
-            top: "calc(508 * var(--u))",
+            top: "calc(542 * var(--u))",
           }}
         >
           <h2
             className="life-heading-2 font-futura-medium uppercase text-[#414143]"
             style={{
-              fontSize: "calc(28 * var(--u))",
+              fontSize: "clamp(23px, calc(28 * var(--u)), 29px)",
               lineHeight: 1.15,
             }}
           >
@@ -535,16 +540,17 @@ export function LifestyleSection() {
           className="life-card-03-main hover-card absolute group cursor-default"
           style={{
             left: "calc(89.339 * var(--u))",
-            top: "calc(566.861 * var(--u))",
-            width: "calc(334.064 * var(--u))",
-            height: "calc(410.982 * var(--u))",
+            top: "calc(612 * var(--u))",
+            width: "calc(275 * var(--u))",
+            height: "calc(435 * var(--u))",
           }}
         >
           <CropImage
             src="/assets/images/p4-golf-valley.webp"
             alt="Kharghar Valley Golf Course"
-            box={{ x: 89.339, y: 566.861, w: 334.064, h: 410.982 }}
+            box={{ x: 89.339, y: 612, w: 275, h: 435 }}
             imgRect={{ x: -66.05, y: 557.41, w: 644.84, h: 429.89 }}
+            fitCover
             className="w-full h-full"
           />
           <div
@@ -560,12 +566,12 @@ export function LifestyleSection() {
           <div
             className="life-pill-golf hover-pill-lift absolute bg-white rounded-full flex items-center justify-center font-futura-medium uppercase text-[#414143] z-10"
             style={{
-              left: "calc(15.45 * var(--u))",
-              bottom: "calc(11.01 * var(--u))",
-              width: "calc(123.152 * var(--u))",
-              height: "calc(25.656 * var(--u))",
-              fontSize: "calc(9.7 * var(--u))",
-              letterSpacing: "0.2em",
+              left: "calc(14 * var(--u))",
+              bottom: "calc(12 * var(--u))",
+              width: "calc(136 * var(--u))",
+              height: "calc(27 * var(--u))",
+              fontSize: "clamp(10.5px, calc(11.5 * var(--u)), 12.5px)",
+              letterSpacing: "0.14em",
             }}
           >
             GOLF VALLEY
@@ -589,6 +595,7 @@ export function LifestyleSection() {
               alt={item.alt}
               box={item.box}
               imgRect={item.imgRect}
+              fitCover
               className="w-full h-full"
             />
             <div
@@ -598,8 +605,8 @@ export function LifestyleSection() {
                 top: `calc(${item.pillBox.y - item.box.y} * var(--u))`,
                 width: `calc(${item.pillBox.w} * var(--u))`,
                 height: `calc(${item.pillBox.h} * var(--u))`,
-                fontSize: "calc(9.7 * var(--u))",
-                letterSpacing: "0.18em",
+                fontSize: "clamp(10px, calc(11 * var(--u)), 12px)",
+                letterSpacing: "0.12em",
               }}
             >
               {item.pill}
@@ -610,17 +617,17 @@ export function LifestyleSection() {
         <div
           className="life-copy-03 absolute font-futura-medium"
           style={{
-            left: "calc(721.64 * var(--u))",
-            top: "calc(563 * var(--u))",
-            width: "calc(225 * var(--u))",
+            left: "calc(614 * var(--u))",
+            top: "calc(610 * var(--u))",
+            width: "calc(330 * var(--u))",
           }}
         >
           <h3
             className="text-[#f6851f] uppercase"
             style={{
-              fontSize: "calc(9.7 * var(--u))",
-              letterSpacing: "0.24em",
-              lineHeight: 1.3,
+              fontSize: "clamp(14.5px, calc(15.5 * var(--u)), 17px)",
+              letterSpacing: "0.14em",
+              lineHeight: 1.32,
             }}
           >
             03 / GLOBAL LIFESTYLE
@@ -628,9 +635,9 @@ export function LifestyleSection() {
           <p
             className="text-[#515254]"
             style={{
-              fontSize: "calc(12.16 * var(--u))",
-              lineHeight: 1.24,
-              marginTop: "calc(16 * var(--u))",
+              fontSize: "clamp(15px, calc(16 * var(--u)), 17px)",
+              lineHeight: 1.54,
+              marginTop: "calc(12 * var(--u))",
             }}
           >
             A round of golf at Kharghar Valley Golf Course. An evening at
@@ -645,17 +652,18 @@ export function LifestyleSection() {
         <div
           className="life-card-04 hover-card absolute group cursor-default"
           style={{
-            left: "calc(1005.822 * var(--u))",
-            top: "calc(563.965 * var(--u))",
-            width: "calc(614.354 * var(--u))",
-            height: "calc(413.878 * var(--u))",
+            left: "calc(980 * var(--u))",
+            top: "calc(612 * var(--u))",
+            width: "calc(505 * var(--u))",
+            height: "calc(435 * var(--u))",
           }}
         >
           <CropImage
             src="/assets/images/p4-green-living.webp"
             alt="Rolling green hills and open skies around Kharghar"
-            box={{ x: 1005.822, y: 563.965, w: 614.354, h: 413.878 }}
+            box={{ x: 980, y: 612, w: 505, h: 435 }}
             imgRect={{ x: 965.65, y: 546.41, w: 656.77, h: 438.36 }}
+            fitCover
             className="w-full h-full"
           />
           <div
@@ -673,17 +681,17 @@ export function LifestyleSection() {
         <div
           className="life-copy-04 absolute font-futura-medium"
           style={{
-            left: "calc(1638.18 * var(--u))",
-            top: "calc(563 * var(--u))",
-            width: "calc(225 * var(--u))",
+            left: "calc(1505 * var(--u))",
+            top: "calc(610 * var(--u))",
+            width: "calc(340 * var(--u))",
           }}
         >
           <h3
             className="text-[#f6851f] uppercase"
             style={{
-              fontSize: "calc(9.73 * var(--u))",
-              letterSpacing: "0.24em",
-              lineHeight: 1.3,
+              fontSize: "clamp(14.5px, calc(15.5 * var(--u)), 17px)",
+              letterSpacing: "0.14em",
+              lineHeight: 1.32,
             }}
           >
             04 / GREEN LIVING
@@ -691,9 +699,9 @@ export function LifestyleSection() {
           <p
             className="text-[#515254]"
             style={{
-              fontSize: "calc(12.16 * var(--u))",
-              lineHeight: 1.24,
-              marginTop: "calc(16 * var(--u))",
+              fontSize: "clamp(15px, calc(16 * var(--u)), 17px)",
+              lineHeight: 1.54,
+              marginTop: "calc(12 * var(--u))",
             }}
           >
             Rolling hills, lush green surroundings and open skies offer a
@@ -704,8 +712,8 @@ export function LifestyleSection() {
         </div>
       </div>
 
-      {/* ================= MOBILE & TABLET ADAPTATION (< 1024px) ================= */}
-      <div className="lg:hidden py-10 px-4 sm:px-8 bg-white">
+      {/* ================= MOBILE & TABLET ADAPTATION (< 1280px) ================= */}
+      <div className="xl:hidden py-10 px-4 sm:px-8 bg-white">
         <h2 className="font-futura-medium uppercase text-[#414143] text-xl sm:text-2xl leading-snug mb-6">
           A GLOBAL ADDRESS.{" "}
           <span className="text-[#f6851f]">A WHOLE NEW WORLD OF LIVING.</span>
@@ -727,10 +735,10 @@ export function LifestyleSection() {
               </span>
             </div>
             <div className="font-futura-medium">
-              <h3 className="text-[#f6851f] text-xs tracking-[0.2em] uppercase">
+              <h3 className="text-[#f6851f] text-sm sm:text-base tracking-[0.16em] uppercase">
                 01 / GLOBAL CONNECTIVITY
               </h3>
-              <p className="text-[#515254] text-sm leading-relaxed mt-1.5">
+              <p className="text-[#515254] text-[15px] sm:text-base leading-[1.6] mt-2">
                 With modern metro networks, new tunnels, Atal Setu and Navi
                 Mumbai International Airport, the region is becoming better
                 connected to the business districts of Mumbai and to
@@ -755,10 +763,10 @@ export function LifestyleSection() {
               </span>
             </div>
             <div className="font-futura-medium">
-              <h3 className="text-[#f6851f] text-xs tracking-[0.2em] uppercase">
+              <h3 className="text-[#f6851f] text-sm sm:text-base tracking-[0.16em] uppercase">
                 02 / GLOBAL OPPORTUNITIES
               </h3>
-              <p className="text-[#515254] text-sm leading-relaxed mt-1.5">
+              <p className="text-[#515254] text-[15px] sm:text-base leading-[1.6] mt-2">
                 The emergence of corporate parks, hyperscale data centres and
                 technology - led industries opens up the prospect of a new
                 generation of careers. A place where tomorrow&rsquo;s
@@ -791,7 +799,7 @@ export function LifestyleSection() {
                 <span className="absolute left-0 top-0 w-11 h-11 bg-[#f6851f] text-white font-futura-medium text-lg flex items-center justify-center">
                   03
                 </span>
-                <span className="absolute left-2 bottom-2 bg-white text-[#414143] font-futura-medium uppercase text-[10px] tracking-[0.14em] px-2.5 py-1 rounded-full">
+                <span className="absolute left-2 bottom-2 bg-white text-[#414143] font-futura-medium uppercase text-[11px] tracking-[0.12em] px-2.5 py-1 rounded-full">
                   GOLF VALLEY
                 </span>
               </div>
@@ -805,7 +813,7 @@ export function LifestyleSection() {
                       imgRect={item.imgRect}
                       mobileAspect="h-full min-h-[82px]"
                     />
-                    <span className="absolute left-1.5 bottom-1.5 bg-white text-[#414143] font-futura-medium uppercase text-[9px] tracking-[0.12em] px-2 py-0.5 rounded-full">
+                    <span className="absolute left-1.5 bottom-1.5 bg-white text-[#414143] font-futura-medium uppercase text-[10px] tracking-[0.1em] px-2 py-0.5 rounded-full">
                       {item.pill}
                     </span>
                   </div>
@@ -813,10 +821,10 @@ export function LifestyleSection() {
               </div>
             </div>
             <div className="font-futura-medium">
-              <h3 className="text-[#f6851f] text-xs tracking-[0.2em] uppercase">
+              <h3 className="text-[#f6851f] text-sm sm:text-base tracking-[0.16em] uppercase">
                 03 / GLOBAL LIFESTYLE
               </h3>
-              <p className="text-[#515254] text-sm leading-relaxed mt-1.5">
+              <p className="text-[#515254] text-[15px] sm:text-base leading-[1.6] mt-2">
                 A round of golf at Kharghar Valley Golf Course. An evening at
                 ISKCON Temple. A family outing to Central Park. Add leading
                 schools, institutions such as NIFT and Bharati Vidyapeeth,
@@ -841,10 +849,10 @@ export function LifestyleSection() {
               </span>
             </div>
             <div className="font-futura-medium">
-              <h3 className="text-[#f6851f] text-xs tracking-[0.2em] uppercase">
+              <h3 className="text-[#f6851f] text-sm sm:text-base tracking-[0.16em] uppercase">
                 04 / GREEN LIVING
               </h3>
-              <p className="text-[#515254] text-sm leading-relaxed mt-1.5">
+              <p className="text-[#515254] text-[15px] sm:text-base leading-[1.6] mt-2">
                 Rolling hills, lush green surroundings and open skies offer a
                 refreshing contrast to the energy of urban life. A place where
                 mornings can be calmer, evenings more relaxed and weekends spent

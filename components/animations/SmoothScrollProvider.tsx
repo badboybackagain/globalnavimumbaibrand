@@ -9,10 +9,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollContextValue {
   scrollToSection: (id: string) => void;
+  pauseScroll: () => void;
+  resumeScroll: () => void;
 }
 
 const ScrollContext = createContext<ScrollContextValue>({
   scrollToSection: () => {},
+  pauseScroll: () => {},
+  resumeScroll: () => {},
 });
 
 export function useSmoothScroll() {
@@ -87,7 +91,7 @@ export function SmoothScrollProvider({
   const scrollToSection = (id: string) => {
     const target = document.getElementById(id);
     if (!target) return;
-    const navOffset = -52;
+    const navOffset = -64;
 
     // If element is wrapped in a ScrollTrigger pin-spacer, measure the spacer's document top
     const spacer = target.closest(".pin-spacer") as HTMLElement | null;
@@ -110,8 +114,20 @@ export function SmoothScrollProvider({
     }
   };
 
+  const pauseScroll = () => {
+    lenisRef.current?.stop();
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+  };
+
+  const resumeScroll = () => {
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+    lenisRef.current?.start();
+  };
+
   return (
-    <ScrollContext.Provider value={{ scrollToSection }}>
+    <ScrollContext.Provider value={{ scrollToSection, pauseScroll, resumeScroll }}>
       {children}
     </ScrollContext.Provider>
   );

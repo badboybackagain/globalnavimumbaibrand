@@ -140,7 +140,7 @@ export function LegacySection() {
 
       // DESKTOP: Triggered Legacy Choreography + Stat Slide-In + Directional Triad + Resting Ambient & Hover
       mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
         () => {
           const desktopCanvas =
             sectionRef.current?.querySelector<HTMLElement>(".pdf-canvas-section") || null;
@@ -291,9 +291,9 @@ export function LegacySection() {
         });
       });
 
-      // MOBILE & TABLET (< 1024px)
+      // MOBILE & TABLET (< 1280px)
       mm.add(
-        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        "(max-width: 1279px) and (prefers-reduced-motion: no-preference)",
         () => {
           gsap.from(".legacy-m-head", {
             y: 22,
@@ -346,10 +346,10 @@ export function LegacySection() {
       id="legacy"
       ref={sectionRef}
       aria-label="Developer Legacy and Achievements"
-      className="relative w-full bg-white overflow-hidden scroll-mt-[52px]"
+      className="relative w-full bg-white overflow-hidden scroll-mt-[64px]"
     >
       {/* ================= DESKTOP EXACT 1920x1080 COMPOSITION ================= */}
-      <div className="hidden lg:block pdf-canvas-section">
+      <div className="hidden xl:block pdf-canvas-section">
         {/* Left-side Main Typography with Line-by-Line Masked Overflow */}
         <h2
           className="absolute font-futura-medium uppercase"
@@ -434,7 +434,7 @@ export function LegacySection() {
               }`}
               style={{
                 left: "calc(18.04 * var(--u))",
-                top: `calc(${stat.fontSize < 40 ? 79 : 71} * var(--u))`,
+                top: `calc(${stat.fontSize < 40 ? 73 : 65} * var(--u))`,
                 fontSize: `calc(${stat.fontSize} * var(--u))`,
                 lineHeight: 1.05,
               }}
@@ -444,14 +444,15 @@ export function LegacySection() {
 
             {/* Stat Label */}
             <div
-              className={`absolute font-futura-medium uppercase whitespace-nowrap ${
+              className={`absolute font-futura-medium uppercase ${
                 stat.orangeBg ? "text-white" : "text-[#414143]"
               }`}
               style={{
                 left: "calc(18.04 * var(--u))",
-                top: "calc(125 * var(--u))",
-                fontSize: "calc(10.34 * var(--u))",
-                letterSpacing: "0.14em",
+                top: "calc(114 * var(--u))",
+                width: "calc(184 * var(--u))",
+                fontSize: "clamp(11px, calc(12.2 * var(--u)), 13px)",
+                letterSpacing: "0.08em",
                 lineHeight: 1.2,
               }}
             >
@@ -518,8 +519,8 @@ export function LegacySection() {
         </div>
       </div>
 
-      {/* ================= MOBILE & TABLET ADAPTATION (< 1024px) ================= */}
-      <div className="lg:hidden py-10 px-4 sm:px-8 bg-white">
+      {/* ================= MOBILE & TABLET ADAPTATION (< 1280px) ================= */}
+      <div className="xl:hidden py-10 px-4 sm:px-8 bg-white">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Left Typography + Today Logo */}
           <div className="md:col-span-5 space-y-6">
@@ -566,7 +567,7 @@ export function LegacySection() {
                     {formatStat(stat.target, stat)}
                   </div>
                   <div
-                    className={`font-futura-medium uppercase text-[9px] tracking-[0.12em] mt-1 ${
+                    className={`font-futura-medium uppercase text-[11.5px] sm:text-xs tracking-[0.09em] leading-snug mt-1 ${
                       stat.orangeBg ? "text-white" : "text-[#414143]"
                     }`}
                   >

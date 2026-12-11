@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useSmoothScroll } from "@/components/animations/SmoothScrollProvider";
+import { useLeadModal } from "@/components/lead/LeadContext";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home" },
@@ -10,10 +11,12 @@ const NAV_ITEMS = [
   { id: "lifestyle", label: "Lifestyle" },
   { id: "future-city", label: "Future City" },
   { id: "legacy", label: "Legacy" },
+  { id: "contact", label: "Contact" },
 ];
 
 export function Navbar() {
   const { scrollToSection } = useSmoothScroll();
+  const { openModal } = useLeadModal();
   const [activeId, setActiveId] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -59,12 +62,12 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-[#cecfd1]/70">
-      <div className="max-w-[1920px] mx-auto h-[52px] px-4 sm:px-8 lg:px-14 flex items-center justify-between">
+      <div className="max-w-[1920px] mx-auto h-[64px] px-4 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-4">
         {/* Compact Original Brand Identity */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "home")}
-          className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
+          className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
           aria-label="Global Navi Mumbai — Scroll to top"
         >
           <img
@@ -73,46 +76,62 @@ export function Navbar() {
             loading="eager"
             decoding="sync"
             fetchPriority="high"
-            className="h-7 w-auto object-contain"
+            className="h-7 xl:h-8 w-auto object-contain"
           />
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-4 lg:gap-7 xl:gap-9">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
-                className={`relative py-1 font-futura-medium uppercase whitespace-nowrap text-[11px] lg:text-[13px] tracking-[0.1em] lg:tracking-[0.14em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f] ${
-                  isActive
-                    ? "text-[#f6851f]"
-                    : "text-[#414143] hover:text-[#f6851f]"
-                }`}
-                aria-current={isActive ? "true" : undefined}
-              >
-                {item.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#f6851f] transition-transform duration-300 origin-left ${
-                    isActive ? "scale-x-100" : "scale-x-0"
+        {/* Desktop Navigation Links Centered + Single CTA on Right (>= 1024px) */}
+        <div className="hidden lg:flex flex-1 items-center min-w-0">
+          <nav
+            aria-label="Primary Navigation"
+            className="flex-1 flex items-center justify-center gap-4 xl:gap-7 2xl:gap-9 px-4"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className={`relative py-1.5 font-futura-medium uppercase whitespace-nowrap text-[11.5px] xl:text-[13px] tracking-[0.08em] xl:tracking-[0.12em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f] ${
+                    isActive
+                      ? "text-[#f6851f]"
+                      : "text-[#414143] hover:text-[#f6851f]"
                   }`}
-                />
-              </a>
-            );
-          })}
-        </nav>
+                  aria-current={isActive ? "true" : undefined}
+                >
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 right-0 -bottom-[2px] h-[2px] bg-[#f6851f] transition-transform duration-300 origin-left ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </a>
+              );
+            })}
+          </nav>
 
-        {/* Mobile Hamburger Button */}
+          {/* Single Primary CTA */}
+          <div className="shrink-0">
+            <button
+              type="button"
+              onClick={() => openModal()}
+              className="px-4 xl:px-5 py-2 bg-[#f6851f] hover:bg-[#d43f27] text-white font-futura-medium uppercase whitespace-nowrap text-[11px] xl:text-[12px] tracking-[0.12em] xl:tracking-[0.14em] transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
+            >
+              Enquire Now
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Hamburger Button (< 1024px) */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="md:hidden inline-flex items-center justify-center w-9 h-9 text-[#414143] hover:text-[#f6851f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
+          className="lg:hidden inline-flex items-center justify-center w-9 h-9 text-[#414143] hover:text-[#f6851f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
         >
           <svg
             width="22"
@@ -163,12 +182,12 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Dropdown Drawer */}
+      {/* Mobile & Tablet Dropdown Drawer (< 1024px) */}
       {mobileOpen && (
         <nav
           id="mobile-nav-menu"
           aria-label="Mobile Navigation"
-          className="md:hidden bg-white border-t border-[#cecfd1]/70 px-4 py-3 flex flex-col gap-1"
+          className="lg:hidden bg-white border-t border-[#cecfd1]/70 px-4 py-3 flex flex-col gap-1"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
@@ -179,14 +198,27 @@ export function Navbar() {
                 onClick={(e) => handleNavClick(e, item.id)}
                 className={`py-2.5 px-2 font-futura-medium uppercase text-sm tracking-[0.14em] border-l-2 transition-colors ${
                   isActive
-                    ? "text-[#f6851f] border-[#f6851f] bg-[#f4f5f5]/60"
-                    : "text-[#414143] border-transparent hover:text-[#f6851f]"
+                    ? "border-[#f6851f] text-[#f6851f] bg-[#fef1ea]/40"
+                    : "border-transparent text-[#414143] hover:text-[#f6851f]"
                 }`}
+                aria-current={isActive ? "true" : undefined}
               >
                 {item.label}
               </a>
             );
           })}
+          <div className="pt-3 mt-2 border-t border-[#cecfd1]/70">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                openModal();
+              }}
+              className="w-full py-2.5 px-4 bg-[#f6851f] hover:bg-[#d43f27] text-white font-futura-medium uppercase text-xs tracking-[0.14em] cursor-pointer"
+            >
+              Enquire Now
+            </button>
+          </div>
         </nav>
       )}
     </header>

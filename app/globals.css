@@ -13,7 +13,7 @@
   --brand-red: #e53d33;
   --brand-tile-light: #f4f5f5;
   --brand-divider: #cecfd1;
-  --nav-height: 52px;
+  --nav-height: 64px;
 }
 
 @layer base {
@@ -72,7 +72,7 @@
   --u: 0.0520833333cqw;
 }
 
-/* Exact PDF section canvas for desktop (>= 1024px) */
+/* Exact PDF section canvas for desktop (>= 1280px) */
 .pdf-canvas-section {
   position: relative;
   width: 100%;
@@ -100,7 +100,7 @@
 }
 
 /* Mobile / Tablet rounded corners */
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .corner-tr-hero-mobile {
     border-top-right-radius: 32px;
   }

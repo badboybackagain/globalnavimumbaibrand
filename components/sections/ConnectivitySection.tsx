@@ -117,11 +117,11 @@ export function ConnectivitySection() {
 
       // DESKTOP: Unified Smooth Cascading Map Exploration + Subtle Map Scroll Depth (No Pinned Stall)
       mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
         () => {
           const mapWrap = sectionRef.current?.querySelector<HTMLElement>(".conn-map-wrap");
 
-          // Subtle continuous scroll-linked map depth across viewport transit (settles 1:1 when framed)
+          // Subtle continuous scroll-linked map depth across viewport transit (keeps map edges crisp)
           if (mapWrap) {
             const mapParallax = gsap.timeline({
               scrollTrigger: {
@@ -134,12 +134,12 @@ export function ConnectivitySection() {
             mapParallax
               .fromTo(
                 mapWrap,
-                { yPercent: -2.5, scale: 1.03 },
-                { yPercent: 0, scale: 1, duration: 0.43, ease: "none" },
+                { yPercent: -1.2 },
+                { yPercent: 0, duration: 0.43, ease: "none" },
                 0
               )
-              .to(mapWrap, { yPercent: 0, scale: 1, duration: 0.14, ease: "none" }, 0.43)
-              .to(mapWrap, { yPercent: 2.5, scale: 1.02, duration: 0.43, ease: "none" }, 0.57);
+              .to(mapWrap, { yPercent: 0, duration: 0.14, ease: "none" }, 0.43)
+              .to(mapWrap, { yPercent: 1.2, duration: 0.43, ease: "none" }, 0.57);
           }
 
           // Smooth coordinated entrance & cascading 6-route line drawing wave (no dead wait / pop-in)
@@ -241,9 +241,9 @@ export function ConnectivitySection() {
         }
       );
 
-      // MOBILE & TABLET (< 1024px): Unpinned progressive reveals
+      // MOBILE & TABLET (< 1280px): Unpinned progressive reveals
       mm.add(
-        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        "(max-width: 1279px) and (prefers-reduced-motion: no-preference)",
         () => {
           gsap.from(".conn-mobile-heading", {
             y: 22,
@@ -295,10 +295,10 @@ export function ConnectivitySection() {
       id="connectivity"
       ref={sectionRef}
       aria-label="Infrastructure and Regional Connectivity Map"
-      className="relative w-full bg-white overflow-hidden scroll-mt-[52px]"
+      className="relative w-full bg-white overflow-hidden scroll-mt-[64px]"
     >
       {/* ================= DESKTOP EXACT 1920x1080 COMPOSITION ================= */}
-      <div className="hidden lg:block pdf-canvas-section">
+      <div className="hidden xl:block pdf-canvas-section">
         {/* Left-side Vector-rendered Map */}
         <div
           className="conn-map-wrap absolute left-0 top-0 overflow-hidden"
@@ -313,7 +313,7 @@ export function ConnectivitySection() {
             loading="eager"
             decoding="async"
             fetchPriority="low"
-            className="w-full h-full object-cover select-none"
+            className="w-full h-full object-contain object-left-top select-none"
           />
         </div>
 
@@ -378,9 +378,10 @@ export function ConnectivitySection() {
           className="absolute z-20 font-futura-medium uppercase text-[#414143]"
           style={{
             left: "calc(996.84 * var(--u))",
-            top: "calc(46 * var(--u))",
-            fontSize: "calc(38.58 * var(--u))",
-            lineHeight: 1.14,
+            top: "calc(44 * var(--u))",
+            width: "calc(890 * var(--u))",
+            fontSize: "clamp(24px, calc(36 * var(--u)), 38.58px)",
+            lineHeight: 1.15,
           }}
         >
           <span className="conn-heading-line block">
@@ -422,17 +423,17 @@ export function ConnectivitySection() {
             <div
               className={`conn-text-${h.id} absolute z-20 font-futura-medium`}
               style={{
-                left: `calc(${h.textX} * var(--u))`,
-                top: `calc(${h.titleY} * var(--u))`,
-                width: "calc(505 * var(--u))",
+                left: `calc(${h.textX - 4} * var(--u))`,
+                top: `calc(${Math.max(176, h.titleY - 8)} * var(--u))`,
+                width: "calc(545 * var(--u))",
               }}
             >
               <h3
                 className="text-[#f6851f] uppercase"
                 style={{
-                  fontSize: "calc(18.93 * var(--u))",
-                  lineHeight: 1.15,
-                  letterSpacing: "0.005em",
+                  fontSize: "clamp(16px, calc(18.5 * var(--u)), 19.5px)",
+                  lineHeight: 1.2,
+                  letterSpacing: "0.01em",
                 }}
               >
                 {h.title}
@@ -440,9 +441,9 @@ export function ConnectivitySection() {
               <p
                 className="text-[#515254]"
                 style={{
-                  fontSize: "calc(16.65 * var(--u))",
-                  lineHeight: 1.2,
-                  marginTop: "calc(8 * var(--u))",
+                  fontSize: "clamp(15px, calc(16.2 * var(--u)), 17px)",
+                  lineHeight: 1.44,
+                  marginTop: "calc(5 * var(--u))",
                 }}
               >
                 {h.description}
@@ -452,8 +453,8 @@ export function ConnectivitySection() {
         ))}
       </div>
 
-      {/* ================= MOBILE & TABLET ADAPTATION (< 1024px) ================= */}
-      <div className="lg:hidden py-10 px-4 sm:px-8 bg-white">
+      {/* ================= MOBILE & TABLET ADAPTATION (< 1280px) ================= */}
+      <div className="xl:hidden py-10 px-4 sm:px-8 bg-white">
         <h2 className="conn-mobile-heading font-futura-medium uppercase text-[#414143] text-2xl sm:text-3xl leading-tight mb-6">
           THE NEXT WAVE OF MODERNIZATION IS OPENING UP{" "}
           <span className="text-[#f6851f]">AN ENTIRELY NEW GEOGRAPHY.</span>
@@ -471,7 +472,7 @@ export function ConnectivitySection() {
           </div>
 
           {/* 6 Highlights */}
-          <div className="conn-mobile-list space-y-4">
+          <div className="conn-mobile-list space-y-5">
             {HIGHLIGHTS.map((h) => (
               <div
                 key={h.id}
@@ -485,10 +486,10 @@ export function ConnectivitySection() {
                   />
                 </div>
                 <div className="font-futura-medium">
-                  <h3 className="text-[#f6851f] uppercase text-sm sm:text-base leading-snug">
+                  <h3 className="text-[#f6851f] uppercase text-base sm:text-lg leading-snug">
                     {h.title}
                   </h3>
-                  <p className="text-[#515254] text-xs sm:text-sm leading-relaxed mt-1">
+                  <p className="text-[#515254] text-[15px] sm:text-base leading-[1.55] mt-1">
                     {h.description}
                   </p>
                 </div>

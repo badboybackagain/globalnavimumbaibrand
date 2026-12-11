@@ -92,30 +92,30 @@ const FEATURES = [
 const GENERATIONS = [
   {
     icon: "/assets/icons/p5-gen-1.svg",
-    iconX: 503.8,
-    iconW: 45.85,
-    textX: 562.46,
+    iconX: 502,
+    iconW: 46,
+    textX: 562,
     lines: ["A world of", "possibilities for", "children."],
   },
   {
     icon: "/assets/icons/p5-gen-2.svg",
-    iconX: 704.2,
-    iconW: 57.5,
-    textX: 774.49,
+    iconX: 828,
+    iconW: 58,
+    textX: 900,
     lines: ["A world of", "experiences", "for adults."],
   },
   {
     icon: "/assets/icons/p5-gen-3.svg",
-    iconX: 916.1,
-    iconW: 48.44,
-    textX: 977.39,
+    iconX: 1154,
+    iconW: 48,
+    textX: 1216,
     lines: ["A world of", "comfort for", "seniors."],
   },
   {
     icon: "/assets/icons/p5-gen-4.svg",
-    iconX: 1096.2,
-    iconW: 61.87,
-    textX: 1170.88,
+    iconX: 1474,
+    iconW: 62,
+    textX: 1550,
     lines: ["A world designed", "to be more", "inclusive."],
   },
 ];
@@ -129,7 +129,7 @@ export function FutureCitySection() {
 
       // DESKTOP: Immersive Two-Act Curtain + Zoom-Settle + Continuous Parallax + Resting Motion
       mm.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
         () => {
           const desktopCanvas =
             sectionRef.current?.querySelector<HTMLElement>(".pdf-canvas-section") || null;
@@ -443,9 +443,9 @@ export function FutureCitySection() {
         }
       );
 
-      // MOBILE & TABLET (< 1024px)
+      // MOBILE & TABLET (< 1280px)
       mm.add(
-        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        "(max-width: 1279px) and (prefers-reduced-motion: no-preference)",
         () => {
           gsap.from(".fc-m-hero", {
             x: -44,
@@ -502,22 +502,25 @@ export function FutureCitySection() {
       id="future-city"
       ref={sectionRef}
       aria-label="Future City and Modern Living"
-      className="relative w-full bg-white overflow-hidden scroll-mt-[52px]"
+      className="relative w-full bg-white overflow-hidden scroll-mt-[64px]"
     >
       {/* ================= DESKTOP EXACT 1920x1080 COMPOSITION ================= */}
-      <div className="hidden lg:block pdf-canvas-section">
+      <div
+        className="hidden xl:block pdf-canvas-section"
+        style={{ height: "calc(1100 * var(--u))" }}
+      >
         {/* Heading 1 & Subheading */}
         <div
           className="absolute overflow-hidden"
           style={{
             left: "calc(126.38 * var(--u))",
-            top: "calc(79 * var(--u))",
+            top: "calc(72 * var(--u))",
           }}
         >
           <h2
             className="fc-heading-1 font-futura-medium uppercase text-[#414143]"
             style={{
-              fontSize: "calc(28 * var(--u))",
+              fontSize: "clamp(23px, calc(28 * var(--u)), 29px)",
               lineHeight: 1.15,
             }}
           >
@@ -531,9 +534,9 @@ export function FutureCitySection() {
           className="fc-heading-1 absolute font-futura-medium text-[#515254]"
           style={{
             left: "calc(126.38 * var(--u))",
-            top: "calc(115 * var(--u))",
-            fontSize: "calc(14.16 * var(--u))",
-            lineHeight: 1.25,
+            top: "calc(112 * var(--u))",
+            fontSize: "clamp(15px, calc(16 * var(--u)), 17px)",
+            lineHeight: 1.35,
           }}
         >
           Introducing a magnificent vision of tomorrow in Global Navi Mumbai.
@@ -580,10 +583,10 @@ export function FutureCitySection() {
         <div
           className="fc-acres-sub absolute font-futura-medium text-[#414143] uppercase"
           style={{
-            left: "calc(323.8 * var(--u))",
+            left: "calc(340 * var(--u))",
             top: "calc(461 * var(--u))",
-            fontSize: "calc(14 * var(--u))",
-            lineHeight: 1.48,
+            fontSize: "clamp(14px, calc(15 * var(--u)), 16.5px)",
+            lineHeight: 1.45,
           }}
         >
           <div>A CITY - SCALE VISION. A WORLD OF</div>
@@ -627,8 +630,9 @@ export function FutureCitySection() {
               style={{
                 left: `calc(${am.box.x} * var(--u))`,
                 top: "calc(429 * var(--u))",
-                fontSize: "calc(14 * var(--u))",
-                lineHeight: 1.2,
+                width: `calc(${am.box.w + 18} * var(--u))`,
+                fontSize: "clamp(13px, calc(14.5 * var(--u)), 15.5px)",
+                lineHeight: 1.25,
               }}
             >
               {am.label}
@@ -726,8 +730,9 @@ export function FutureCitySection() {
               style={{
                 left: `calc(${feat.box.x} * var(--u))`,
                 top: `calc(${feat.box.y + feat.box.h + 12.5} * var(--u))`,
-                fontSize: "calc(14 * var(--u))",
-                lineHeight: 1.2,
+                width: `calc(${feat.box.w} * var(--u))`,
+                fontSize: "clamp(13.5px, calc(14.5 * var(--u)), 15.5px)",
+                lineHeight: 1.25,
               }}
             >
               {feat.label}
@@ -800,8 +805,9 @@ export function FutureCitySection() {
               style={{
                 left: `calc(${gen.textX} * var(--u))`,
                 top: "calc(941 * var(--u))",
-                fontSize: "calc(15.5 * var(--u))",
-                lineHeight: 1.18,
+                width: "calc(250 * var(--u))",
+                fontSize: "clamp(14.5px, calc(15.5 * var(--u)), 16.5px)",
+                lineHeight: 1.28,
               }}
             >
               {gen.lines.map((l) => (
@@ -814,15 +820,15 @@ export function FutureCitySection() {
         ))}
       </div>
 
-      {/* ================= MOBILE & TABLET ADAPTATION (< 1024px) ================= */}
-      <div className="lg:hidden py-10 px-4 sm:px-8 bg-white">
+      {/* ================= MOBILE & TABLET ADAPTATION (< 1280px) ================= */}
+      <div className="xl:hidden py-10 px-4 sm:px-8 bg-white">
         <h2 className="font-futura-medium uppercase text-[#414143] text-xl sm:text-2xl leading-snug">
           A GLOBAL DESTINATION DESERVES AN EQUALLY{" "}
           <span className="text-[#f6851f]">
             FORWARD LOOKING WAY OF LIVING.
           </span>
         </h2>
-        <p className="font-futura-medium text-[#515254] text-sm mt-1 mb-5">
+        <p className="font-futura-medium text-[#515254] text-[15px] sm:text-base mt-1.5 mb-5 leading-relaxed">
           Introducing a magnificent vision of tomorrow in Global Navi Mumbai.
         </p>
 
@@ -841,7 +847,7 @@ export function FutureCitySection() {
           <span className="font-futura-medium text-[#f6851f] text-3xl sm:text-4xl uppercase">
             30 ACRES
           </span>
-          <p className="font-futura-medium text-[#414143] text-xs sm:text-sm uppercase leading-snug">
+          <p className="font-futura-medium text-[#414143] text-sm sm:text-[15px] uppercase leading-snug">
             A CITY - SCALE VISION. A WORLD OF EXTRAORDINARY POSSIBILITIES.
           </p>
         </div>
@@ -859,7 +865,7 @@ export function FutureCitySection() {
                 mobileCornerClass="corner-tr-amenity-mobile"
               />
               <div className="w-10 h-1 bg-[#f6851f]" />
-              <p className="font-futura-medium uppercase text-[#414143] text-xs sm:text-sm mt-2">
+              <p className="font-futura-medium uppercase text-[#414143] text-sm sm:text-[15px] mt-2">
                 {am.label}
               </p>
             </div>
@@ -893,7 +899,7 @@ export function FutureCitySection() {
                 </span>
                 <div className="w-9 h-1 bg-[#f6851f]" />
               </div>
-              <p className="font-futura-medium uppercase text-[#414143] text-xs sm:text-sm mt-2">
+              <p className="font-futura-medium uppercase text-[#414143] text-sm sm:text-[15px] mt-2">
                 {feat.label}
               </p>
             </div>
@@ -914,7 +920,7 @@ export function FutureCitySection() {
               FOR THE YOUNG. THE YOUNG AT HEART. AND EVERY GENERATION IN
               BETWEEN.
             </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
               {GENERATIONS.map((gen) => (
                 <div
                   key={gen.icon}
@@ -925,7 +931,7 @@ export function FutureCitySection() {
                     alt={gen.lines.join(" ")}
                     className="h-11 w-auto shrink-0 object-contain"
                   />
-                  <p className="font-futura-medium text-[#515254] text-xs sm:text-sm leading-snug">
+                  <p className="font-futura-medium text-[#515254] text-[15px] leading-snug">
                     {gen.lines.join(" ")}
                   </p>
                 </div>
