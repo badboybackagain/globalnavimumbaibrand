@@ -117,7 +117,7 @@ export function LeadModal() {
           type="button"
           onClick={handleClose}
           aria-label="Close modal"
-          className="absolute top-3.5 right-3.5 w-9 h-9 flex items-center justify-center text-[#414143] hover:text-[#f6851f] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
+          className="absolute top-2.5 right-2.5 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#414143] hover:text-[#f6851f] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
         >
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path

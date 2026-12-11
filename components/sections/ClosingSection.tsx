@@ -372,7 +372,7 @@ export function ClosingSection() {
       </div>
 
       {/* ================= MOBILE & TABLET ADAPTATION (< 1280px) ================= */}
-      <footer className="xl:hidden pt-12 pb-24 lg:pb-12 px-4 sm:px-8 bg-white border-t border-[#cecfd1]/50">
+      <footer className="xl:hidden pt-12 pb-28 lg:pb-12 px-4 sm:px-8 bg-white border-t border-[#cecfd1]/50">
         <div className="max-w-xl mx-auto flex flex-col items-center text-center">
           {/* Developer Logos */}
           <div className="closing-m-logos flex items-center justify-center gap-4 mb-6">

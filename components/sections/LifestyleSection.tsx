@@ -16,26 +16,26 @@ const COLLAGE_STACK = [
   {
     src: "/assets/images/p4-iskcon-temple.webp",
     alt: "ISKCON Temple Kharghar",
-    box: { x: 374, y: 612, w: 220, h: 139 },
-    imgRect: { x: 395.55, y: 562.05, w: 327.26, h: 218.17 },
+    box: { x: 367, y: 612, w: 202, h: 137 },
+    imgRect: { x: 388.55, y: 562.05, w: 327.26, h: 218.17 },
     pill: "ISKCON TEMPLE",
-    pillBox: { x: 386, y: 714, w: 142, h: 27 },
+    pillBox: { x: 379, y: 714, w: 142, h: 27 },
   },
   {
     src: "/assets/images/p4-central-park.webp",
     alt: "Central Park Kharghar",
-    box: { x: 374, y: 760, w: 220, h: 139 },
-    imgRect: { x: 393.56, y: 633.33, w: 331.23, h: 221.08 },
+    box: { x: 367, y: 761, w: 202, h: 137 },
+    imgRect: { x: 386.56, y: 633.33, w: 331.23, h: 221.08 },
     pill: "CENTRAL PARK",
-    pillBox: { x: 386, y: 862, w: 142, h: 27 },
+    pillBox: { x: 379, y: 862, w: 142, h: 27 },
   },
   {
     src: "/assets/images/p4-little-world-mall.webp",
     alt: "Little World Mall Kharghar",
-    box: { x: 374, y: 908, w: 220, h: 139 },
-    imgRect: { x: 393.11, y: 765.68, w: 332.14, h: 214.71 },
+    box: { x: 367, y: 910, w: 202, h: 137 },
+    imgRect: { x: 386.11, y: 765.68, w: 332.14, h: 214.71 },
     pill: "LITTLE WORLD MALL",
-    pillBox: { x: 386, y: 1010, w: 168, h: 27 },
+    pillBox: { x: 379, y: 1010, w: 168, h: 27 },
   },
 ];
 
@@ -381,14 +381,14 @@ export function LifestyleSection() {
           style={{
             left: "calc(89.285 * var(--u))",
             top: "calc(128 * var(--u))",
-            width: "calc(505 * var(--u))",
+            width: "calc(480 * var(--u))",
             height: "calc(256 * var(--u))",
           }}
         >
           <CropImage
             src="/assets/images/p4-connectivity.webp"
             alt="Global connectivity from Navi Mumbai across Mumbai and the world"
-            box={{ x: 89.285, y: 128, w: 505, h: 256 }}
+            box={{ x: 89.285, y: 128, w: 480, h: 256 }}
             imgRect={{ x: 76.55, y: 125.33, w: 693.82, h: 348.18 }}
             fitCover
             className="w-full h-full"
@@ -408,9 +408,9 @@ export function LifestyleSection() {
         <div
           className="life-copy-01 absolute font-futura-medium"
           style={{
-            left: "calc(614 * var(--u))",
+            left: "calc(590 * var(--u))",
             top: "calc(126 * var(--u))",
-            width: "calc(330 * var(--u))",
+            width: "calc(325 * var(--u))",
           }}
         >
           <h3
@@ -442,16 +442,16 @@ export function LifestyleSection() {
         <div
           className="life-card-02 hover-card absolute group cursor-default"
           style={{
-            left: "calc(980 * var(--u))",
+            left: "calc(987 * var(--u))",
             top: "calc(128 * var(--u))",
-            width: "calc(505 * var(--u))",
+            width: "calc(485 * var(--u))",
             height: "calc(256 * var(--u))",
           }}
         >
           <CropImage
             src="/assets/images/p4-opportunities.webp"
             alt="Global corporate parks, hyperscale data centres and technology-led industries"
-            box={{ x: 980, y: 128, w: 505, h: 256 }}
+            box={{ x: 987, y: 128, w: 485, h: 256 }}
             imgRect={{ x: 999.14, y: 14.47, w: 683.61, h: 441.62 }}
             fitCover
             className="w-full h-full"
@@ -471,9 +471,9 @@ export function LifestyleSection() {
         <div
           className="life-copy-02 absolute font-futura-medium"
           style={{
-            left: "calc(1505 * var(--u))",
+            left: "calc(1493 * var(--u))",
             top: "calc(126 * var(--u))",
-            width: "calc(340 * var(--u))",
+            width: "calc(342 * var(--u))",
           }}
         >
           <h3
@@ -541,14 +541,14 @@ export function LifestyleSection() {
           style={{
             left: "calc(89.339 * var(--u))",
             top: "calc(612 * var(--u))",
-            width: "calc(275 * var(--u))",
+            width: "calc(264 * var(--u))",
             height: "calc(435 * var(--u))",
           }}
         >
           <CropImage
             src="/assets/images/p4-golf-valley.webp"
             alt="Kharghar Valley Golf Course"
-            box={{ x: 89.339, y: 612, w: 275, h: 435 }}
+            box={{ x: 89.339, y: 612, w: 264, h: 435 }}
             imgRect={{ x: -66.05, y: 557.41, w: 644.84, h: 429.89 }}
             fitCover
             className="w-full h-full"
@@ -617,9 +617,9 @@ export function LifestyleSection() {
         <div
           className="life-copy-03 absolute font-futura-medium"
           style={{
-            left: "calc(614 * var(--u))",
+            left: "calc(590 * var(--u))",
             top: "calc(610 * var(--u))",
-            width: "calc(330 * var(--u))",
+            width: "calc(325 * var(--u))",
           }}
         >
           <h3
@@ -652,16 +652,16 @@ export function LifestyleSection() {
         <div
           className="life-card-04 hover-card absolute group cursor-default"
           style={{
-            left: "calc(980 * var(--u))",
+            left: "calc(987 * var(--u))",
             top: "calc(612 * var(--u))",
-            width: "calc(505 * var(--u))",
+            width: "calc(485 * var(--u))",
             height: "calc(435 * var(--u))",
           }}
         >
           <CropImage
             src="/assets/images/p4-green-living.webp"
             alt="Rolling green hills and open skies around Kharghar"
-            box={{ x: 980, y: 612, w: 505, h: 435 }}
+            box={{ x: 987, y: 612, w: 485, h: 435 }}
             imgRect={{ x: 965.65, y: 546.41, w: 656.77, h: 438.36 }}
             fitCover
             className="w-full h-full"
@@ -681,9 +681,9 @@ export function LifestyleSection() {
         <div
           className="life-copy-04 absolute font-futura-medium"
           style={{
-            left: "calc(1505 * var(--u))",
+            left: "calc(1493 * var(--u))",
             top: "calc(610 * var(--u))",
-            width: "calc(340 * var(--u))",
+            width: "calc(342 * var(--u))",
           }}
         >
           <h3

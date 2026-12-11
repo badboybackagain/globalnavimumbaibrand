@@ -798,7 +798,7 @@ export function InfrastructureSection() {
                 alt={dim.label}
                 className="h-9 w-auto object-contain"
               />
-              <p className="font-futura-medium uppercase text-[#515254] text-[13px] sm:text-sm">
+              <p className="font-futura-medium uppercase text-[#515254] text-sm sm:text-[15px]">
                 {dim.label}
               </p>
             </div>

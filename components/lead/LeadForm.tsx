@@ -288,13 +288,13 @@ export function LeadForm({
       </div>
 
       <div>
-        <label className="flex items-start gap-2.5 cursor-pointer select-none">
+        <label className="flex items-start gap-3 min-h-[44px] py-1 cursor-pointer select-none">
           <input
             type="checkbox"
             name="consent"
             checked={values.consent}
             onChange={(e) => handleChange("consent", e.target.checked)}
-            className="mt-1 h-4 w-4 accent-[#f6851f] shrink-0"
+            className="mt-0.5 h-5 w-5 accent-[#f6851f] shrink-0 cursor-pointer"
           />
           <span className="text-[13px] sm:text-sm text-[#515254] leading-[1.5]">
             I authorize Today (Bhadresh &amp; Bhavesh Group) and Prachar
@@ -312,7 +312,7 @@ export function LeadForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full py-3 px-6 bg-[#f6851f] hover:bg-[#d43f27] disabled:opacity-60 text-white font-futura-medium uppercase text-sm tracking-[0.16em] transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
+        className="w-full min-h-[48px] py-3.5 px-6 bg-[#f6851f] hover:bg-[#d43f27] disabled:opacity-60 text-white font-futura-medium uppercase text-sm tracking-[0.16em] transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
       >
         {status === "submitting" ? "Submitting..." : "Submit Enquiry"}
       </button>

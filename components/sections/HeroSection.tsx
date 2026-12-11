@@ -951,7 +951,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={() => openModal()}
-                className="px-6 py-2.5 bg-[#f6851f] hover:bg-[#d43f27] text-white font-futura-medium uppercase text-xs sm:text-[13px] tracking-[0.15em] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
+                className="min-h-[44px] inline-flex items-center justify-center px-7 py-3 bg-[#f6851f] hover:bg-[#d43f27] text-white font-futura-medium uppercase text-xs sm:text-[13px] tracking-[0.15em] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
               >
                 Enquire Now
               </button>

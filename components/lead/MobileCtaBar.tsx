@@ -16,7 +16,7 @@ export function MobileCtaBar() {
         <button
           type="button"
           onClick={() => openModal()}
-          className="w-full py-2.5 px-4 bg-[#f6851f] hover:bg-[#d43f27] text-white font-futura-medium uppercase text-xs tracking-[0.16em] text-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
+          className="w-full min-h-[44px] py-3 px-4 bg-[#f6851f] hover:bg-[#d43f27] text-white font-futura-medium uppercase text-xs tracking-[0.16em] text-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6851f]"
         >
           Enquire Now
         </button>

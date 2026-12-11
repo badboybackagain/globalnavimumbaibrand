@@ -548,7 +548,7 @@ export function LegacySection() {
               {STATS.map((stat) => (
                 <div
                   key={stat.id}
-                  className={`legacy-m-tile relative overflow-hidden p-4 min-h-[115px] flex flex-col justify-end ${
+                  className={`legacy-m-tile relative overflow-hidden p-4 pt-10 min-h-[126px] flex flex-col justify-end ${
                     stat.orangeBg ? "bg-[#f6851f]" : "bg-[#f4f5f5]"
                   }`}
                 >
@@ -560,8 +560,8 @@ export function LegacySection() {
                   />
                   <div
                     data-stat-id={stat.id}
-                    className={`font-futura-medium uppercase ${
-                      stat.fontSize < 40 ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"
+                    className={`font-futura-medium uppercase whitespace-nowrap ${
+                      stat.fontSize < 40 ? "text-lg sm:text-[18px] md:text-[19px] lg:text-2xl" : "text-2xl sm:text-3xl"
                     } ${stat.orangeBg ? "text-white" : "text-[#f6851f]"}`}
                   >
                     {formatStat(stat.target, stat)}
