@@ -334,8 +334,9 @@ export function HeroSection() {
           onLeaveBack: () => ambientTweens.forEach((t) => t.pause()),
         });
 
-        // Synchronous GPU-composited Hero entrance (eliminates SSR flash-hide & slow raster clip stutter)
+        // Synchronous GPU-composited Hero entrance timed cleanly behind the lifting IntroCurtain
         const intro = gsap.timeline({
+          delay: 0.78,
           defaults: { ease: "power3.out" },
           onComplete: startAmbientMotion,
         });
