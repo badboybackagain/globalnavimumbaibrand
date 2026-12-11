@@ -56,8 +56,6 @@ export function LeadForm({
   >("idle");
   const [statusMsg, setStatusMsg] = useState<string>("");
 
-  const endpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT?.trim();
-
   const handleChange = (field: keyof FormValues, value: string | boolean) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
@@ -97,6 +95,7 @@ export function LeadForm({
       name: values.fullName.trim(),
       phone: cleanPhone,
       email: values.email.trim(),
+      rawMessage: trimmedMsg,
       source: "Brand Website",
       referenceId: refId,
       ...(trimmedMsg
@@ -119,19 +118,8 @@ export function LeadForm({
       submittedAt: new Date().toISOString(),
     };
 
-    if (!endpoint) {
-      await new Promise((r) => setTimeout(r, 350));
-      setStatus("local-preview");
-      setStatusMsg(
-        "Local Testing Mode: Your Enquiry passed validation locally. Configure NEXT_PUBLIC_LEAD_ENDPOINT to connect a live CRM or webhook."
-      );
-      setValues(INITIAL_VALUES);
-      onSuccess?.();
-      return;
-    }
-
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
