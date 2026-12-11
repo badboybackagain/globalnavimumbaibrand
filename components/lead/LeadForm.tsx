@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 
 interface LeadFormProps {
   variant?: "modal" | "inline";
@@ -47,8 +48,10 @@ export function LeadForm({
   variant = "modal",
   onSuccess,
 }: LeadFormProps) {
+  const router = useRouter();
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
+  const submissionInProgress = useRef(false);
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
   const [status, setStatus] = useState<
@@ -65,6 +68,7 @@ export function LeadForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submissionInProgress.current) return;
     const nextErrors = validateValues(values);
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -80,6 +84,7 @@ export function LeadForm({
       return;
     }
 
+    submissionInProgress.current = true;
     setStatus("submitting");
     setStatusMsg("");
 
@@ -124,16 +129,14 @@ export function LeadForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) {
+      const result = (await res.json()) as { ok?: boolean };
+      if (!res.ok || result.ok !== true) {
         throw new Error(`Submission failed (${res.status})`);
       }
-      setStatus("submitted");
-      setStatusMsg(
-        "Thank you. Your enquiry has been received. Our team will connect with you shortly."
-      );
-      setValues(INITIAL_VALUES);
       onSuccess?.();
+      router.replace("/thank-you");
     } catch {
+      submissionInProgress.current = false;
       setStatus("error");
       setStatusMsg(
         "Unable to submit right now. Please check your connection and try again."

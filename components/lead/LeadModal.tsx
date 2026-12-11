@@ -13,8 +13,10 @@ export function LeadModal() {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const prevFocusedRef = useRef<HTMLElement | null>(null);
+  const restoreFocusOnCloseRef = useRef(false);
 
   const handleClose = useCallback(() => {
+    restoreFocusOnCloseRef.current = true;
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -78,7 +80,10 @@ export function LeadModal() {
       clearTimeout(focusTimer);
       window.removeEventListener("keydown", onKeyDown);
       resumeScroll();
-      prevFocusedRef.current?.focus();
+      if (restoreFocusOnCloseRef.current) {
+        prevFocusedRef.current?.focus();
+        restoreFocusOnCloseRef.current = false;
+      }
     };
   }, [isOpen, handleClose, pauseScroll, resumeScroll]);
 
@@ -149,7 +154,7 @@ export function LeadModal() {
           </p>
         </div>
 
-        <LeadForm variant="modal" />
+        <LeadForm variant="modal" onSuccess={closeModal} />
       </div>
     </div>
   );

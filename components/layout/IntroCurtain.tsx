@@ -10,44 +10,61 @@ import { useGSAP } from "@gsap/react";
  */
 export function IntroCurtain() {
   const curtainRef = useRef<HTMLDivElement>(null);
+  const hasFinishedRef = useRef(false);
   const [done, setDone] = useState(false);
 
   useGSAP(
     () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (hasFinishedRef.current) return;
+
+      const curtain = curtainRef.current;
+      if (!curtain) return;
+
+      const logo = curtain.querySelector<HTMLElement>(".intro-curtain-logo");
+      const globe = curtain.querySelector<HTMLElement>(".intro-curtain-globe");
+      const bar = curtain.querySelector<HTMLElement>(".intro-curtain-bar");
+      const center = curtain.querySelector<HTMLElement>(".intro-curtain-center");
+      if (!logo || !globe || !bar || !center) return;
+
+      const finish = () => {
+        hasFinishedRef.current = true;
         setDone(true);
+      };
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        finish();
         return;
       }
 
       const tl = gsap.timeline({
-        onComplete: () => setDone(true),
+        onComplete: finish,
       });
 
       tl.fromTo(
-        ".intro-curtain-logo",
+        logo,
         { scale: 0.94, y: 10, opacity: 0.7 },
         { scale: 1, y: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
         0
       )
         .fromTo(
-          ".intro-curtain-globe",
+          globe,
           { rotation: -14, scale: 0.9 },
           { rotation: 0, scale: 1, duration: 0.65, ease: "power3.out" },
           0
         )
         .fromTo(
-          ".intro-curtain-bar",
+          bar,
           { scaleX: 0, transformOrigin: "left center" },
           { scaleX: 1, duration: 0.52, ease: "power2.inOut" },
           0.12
         )
         .to(
-          ".intro-curtain-center",
+          center,
           { y: -22, opacity: 0, duration: 0.42, ease: "power2.in" },
           0.62
         )
         .to(
-          curtainRef.current,
+          curtain,
           {
             yPercent: -100,
             duration: 0.9,
@@ -59,13 +76,11 @@ export function IntroCurtain() {
     { scope: curtainRef }
   );
 
-  if (done) return null;
-
   return (
     <div
       ref={curtainRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#f8f7f4] border-b border-[#cecfd1]/70 pointer-events-none select-none will-change-transform"
+      className={`fixed inset-0 z-[90] flex items-center justify-center bg-[#f8f7f4] border-b border-[#cecfd1]/70 pointer-events-none select-none will-change-transform ${done ? "invisible" : ""}`}
     >
       <div className="intro-curtain-center flex flex-col items-center px-6">
         <div className="intro-curtain-logo relative w-[240px] sm:w-[320px] md:w-[380px] aspect-[1176/410]">
