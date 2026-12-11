@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 const futuraMedium = localFont({
-  src: "../public/assets/fonts/futura-medium.otf",
+  src: "../public/assets/fonts/futura.ttf",
   variable: "--font-futura-medium",
   display: "swap",
 });
