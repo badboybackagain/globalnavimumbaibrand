@@ -111,6 +111,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fontVariables} bg-white text-[#414143]`}>
       <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-WC3D8QN9"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag() {dataLayer.push(arguments);} gtag('js', new Date());`,
+          }}
+        />
         <link
           rel="preload"
           as="image"
